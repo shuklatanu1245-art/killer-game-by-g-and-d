@@ -66,49 +66,64 @@ export default function WebLanding({ onPlayWeb }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#05070A] text-white flex flex-col font-sans relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#06070A] text-white flex flex-col font-sans relative overflow-x-hidden">
       
-      {/* Background Effects */}
-      <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.3, 0.1] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} className="fixed top-[-20%] left-[-10%] w-[500px] h-[500px] bg-[#8A2BE2] rounded-full filter blur-[200px] pointer-events-none z-0"></motion.div>
-      <motion.div animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }} transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }} className="fixed bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-[#00E5FF] rounded-full filter blur-[200px] pointer-events-none z-0"></motion.div>
-      <motion.div animate={{ scale: [1, 1.4, 1], opacity: [0.05, 0.15, 0.05] }} transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 2 }} className="fixed top-[40%] left-[40%] w-[600px] h-[600px] bg-[#FF00FF] rounded-full filter blur-[250px] pointer-events-none z-0"></motion.div>
+      {/* Top Announcement Ribbon */}
+      <div className="bg-gradient-to-r from-[#172554] via-[#1E3A8A] to-[#172554] px-4 py-2 text-center text-xs font-mono font-bold border-b border-[#1E293B] flex items-center justify-center gap-3 text-gray-200">
+        <span class="w-2 h-2 rounded-full bg-[#60A5FA] animate-ping"></span>
+        <span>NOW ACCEPTING NEW CLIENT PROJECTS FOR 2026 . 24H EXPRESS DELIVERY AVAILABLE</span>
+        <span className="hidden sm:inline text-white/50">|</span>
+        <a href="https://instagram.com/creov.atestudio" target="_blank" rel="noreferrer" className="hidden sm:inline text-[#93C5FD] hover:underline">INSTAGRAM: @creov.atestudio</a>
+      </div>
+
+      {/* Subtle Dark Cobalt Ambient Glows */}
+      <div className="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#1D4ED8]/10 rounded-full filter blur-[180px] pointer-events-none z-0"></div>
+      <div className="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-[#1E3A8A]/10 rounded-full filter blur-[180px] pointer-events-none z-0"></div>
 
       {/* Navbar */}
-      <nav className="w-full border-b border-white/10 bg-black/50 backdrop-blur-md sticky top-0 z-50">
+      <nav className="w-full border-b border-[#1A2233] bg-[#0C0F17]/95 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => handleTabChange('home')}>
-            <div className="flex items-center gap-2">
-              <img src="/logo.jpg" alt="Creovate Studio" className="h-8 w-8 object-cover rounded-md" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#1D4ED8] to-[#1E3A8A] border border-[#3B82F6]/50 flex items-center justify-center font-display font-black text-white text-base shadow-md">
+              C
             </div>
             <div>
-              <h1 className="text-xl font-black tracking-widest uppercase leading-none">Creovate <span className="text-[#8A2BE2]">Studio</span></h1>
-              <p className="text-[9px] text-gray-400 tracking-[0.2em] uppercase">Creative Agency</p>
+              <h1 className="text-xl font-black tracking-widest uppercase leading-none font-display">Creovate <span className="text-[#3B82F6]">Studio</span></h1>
+              <p className="text-[9px] text-gray-400 tracking-[0.2em] uppercase font-mono">Creative Agency</p>
             </div>
           </div>
           
-          <div className="flex flex-wrap items-center justify-center gap-2 md:gap-6 text-xs md:text-sm font-bold tracking-widest uppercase">
+          <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 text-xs md:text-sm font-bold tracking-widest uppercase">
             {['home', 'services', 'portfolio', 'games', 'contact'].map((tab) => (
               <button 
                 key={tab}
                 onClick={() => handleTabChange(tab)}
-                className={`transition-colors py-2 px-3 rounded-lg ${activeTab === tab ? 'text-[#8A2BE2] bg-white/5' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
+                className={`transition-all py-2 px-3.5 rounded-lg font-mono text-xs ${activeTab === tab ? 'text-white bg-[#1A2233] border border-[#1D4ED8]/60 shadow-sm' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
               >
-                {tab.replace('games', 'our games')}
+                {tab === 'games' ? 'our games' : tab}
               </button>
             ))}
           </div>
+
+          <button 
+            onClick={() => handleTabChange('services')} 
+            className="hidden md:flex px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#1D4ED8] hover:bg-[#2563EB] text-white border border-[#3B82F6]/50 shadow-md transition-all items-center gap-1.5"
+          >
+            <span>Book Project</span>
+            <span>?</span>
+          </button>
         </div>
       </nav>
 
       {/* Main Content Area */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-6 py-12 relative z-10 flex flex-col">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 relative z-10 flex flex-col">
         <AnimatePresence mode="wait">
           <motion.div 
             key={activeTab}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.25 }}
             className="w-full flex-1 flex flex-col"
           >
             {renderTab()}
@@ -117,13 +132,18 @@ export default function WebLanding({ onPlayWeb }) {
       </main>
 
       {/* Footer */}
-      <footer className="w-full border-t border-white/10 bg-black/80 py-8 text-center relative z-10 mt-auto">
-        <div className="flex flex-col items-center justify-center gap-3 mb-6">
-          <p className="text-gray-500 text-[10px] font-black tracking-widest uppercase mb-1">Quick Access</p>
-          <div className="flex items-center justify-center gap-6">
+      <footer className="w-full border-t border-[#1A2233] bg-[#07090E] py-10 text-center relative z-10 mt-auto font-mono text-xs text-gray-400">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <div className="w-7 h-7 rounded-lg bg-[#1D4ED8] flex items-center justify-center text-white font-bold text-xs">C</div>
+            <div>
+              <span className="text-white font-bold">CREOVATE STUDIO</span> &copy; {new Date().getFullYear()} All Rights Reserved.
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-6">
             <button 
               onClick={() => handleTabChange('admin')} 
-              className="text-gray-400 hover:text-[#00E5FF] text-xs font-bold tracking-widest uppercase transition-colors"
+              className="text-gray-400 hover:text-white transition-colors uppercase tracking-wider"
             >
               Admin Portal
             </button>
@@ -131,15 +151,18 @@ export default function WebLanding({ onPlayWeb }) {
               href="https://instagram.com/creov.atestudio" 
               target="_blank" 
               rel="noreferrer"
-              className="text-gray-400 hover:text-[#8A2BE2] text-xs font-bold tracking-widest uppercase transition-colors"
+              className="text-gray-400 hover:text-[#60A5FA] transition-colors uppercase tracking-wider"
             >
-              Instagram
+              Instagram (@creov.atestudio)
             </a>
+            <button 
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
+              className="text-gray-400 hover:text-white transition-colors uppercase tracking-wider"
+            >
+              Back to Top ?
+            </button>
           </div>
         </div>
-        <p className="text-gray-600 text-[10px] font-bold tracking-widest uppercase border-t border-white/5 pt-6 max-w-md mx-auto">
-          &copy; {new Date().getFullYear()} Creovate Studio. All rights reserved.
-        </p>
       </footer>
     </div>
   );
@@ -161,140 +184,455 @@ function getIconComponent(iconName) {
 }
 
 function HomeTab({ onNavigate }) {
+  const [openFaq, setOpenFaq] = useState(null);
+
+  const toggleFaq = (index) => {
+    setOpenFaq(openFaq === index ? null : index);
+  };
+
   return (
-    <div className="flex flex-col flex-1 pt-12">
-      <div className="flex flex-col md:flex-row items-center justify-between gap-12 mb-24">
+    <div className="flex flex-col flex-1 w-full space-y-16">
+      
+      {/* 1. HERO SECTION */}
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-12 pt-6 pb-4">
         <motion.div 
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
+          transition={{ duration: 0.6 }}
           className="flex-1 text-left"
         >
-          <h2 className="text-[#8A2BE2] text-3xl font-black italic tracking-widest mb-4 drop-shadow-[0_0_15px_rgba(138,43,226,0.5)]">
-            Welcome to
-          </h2>
-          <h1 className="text-6xl md:text-7xl font-black uppercase tracking-tighter mb-2 leading-tight text-white drop-shadow-xl">
-            Creovate<br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8A2BE2] to-[#00E5FF]">Studio</span>
+          {/* Status Badge */}
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#111624] border border-[#1E2536] text-xs font-mono text-gray-300 mb-6">
+            <span className="w-2 h-2 rounded-full bg-[#3B82F6] animate-pulse"></span>
+            <span>CREATIVE DESIGN & VIDEO LAB</span>
+            <span className="text-gray-600">|</span>
+            <span className="text-[#60A5FA]">TOP TIER</span>
+          </div>
+
+          <h1 className="font-display text-5xl sm:text-7xl font-black uppercase tracking-tight text-white leading-[1.05] mb-6">
+            CREATIVE IDEAS.<br/>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#93C5FD] via-[#3B82F6] to-[#1D4ED8]">
+              VISUAL REALITY.
+            </span>
           </h1>
-          <div className="h-1 w-32 bg-gradient-to-r from-[#8A2BE2] to-[#00E5FF] rounded-full mb-8"></div>
-          
-          <p className="text-2xl text-gray-300 font-bold mb-6">
-            Creative Ideas. <span className="text-[#00E5FF]">Visual Reality.</span>
+
+          <p className="text-base sm:text-lg text-gray-300 max-w-xl mb-8 leading-relaxed font-normal">
+            We help ambitious businesses, creators, and brands dominate their industry with viral video editing, high-converting posters, and modern high-speed websites.
           </p>
-          <p className="text-gray-400 text-lg max-w-lg mb-10 leading-relaxed">
-            We help businesses, brands and creators stand out with stunning designs, powerful websites, and <span className="text-[#00E5FF] font-bold">pro-level video editing</span>. Turning imagination into reality.
-          </p>
-          
-          <div className="flex items-center gap-6 text-sm font-black tracking-widest uppercase text-gray-400 mb-10 flex-wrap">
-            <span className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-[#8A2BE2]"></div> DESIGN</span>
-            <span className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-[#00E5FF]"></div> WEB</span>
-            <span className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-[#FF00FF]"></div> EDITING</span>
-            <span className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-yellow-500"></div> VFX</span>
+
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono mb-8">
+            <span className="px-3 py-1.5 rounded-lg bg-[#111624] border border-[#1E2536] text-gray-300 flex items-center gap-1.5">
+              <span>??</span> Graphic Design
+            </span>
+            <span className="px-3 py-1.5 rounded-lg bg-[#111624] border border-[#1E2536] text-gray-300 flex items-center gap-1.5">
+              <span>??</span> Viral Video Editing
+            </span>
+            <span className="px-3 py-1.5 rounded-lg bg-[#111624] border border-[#1E2536] text-gray-300 flex items-center gap-1.5">
+              <span>??</span> Modern Web Dev
+            </span>
+            <span className="px-3 py-1.5 rounded-lg bg-[#111624] border border-[#1E2536] text-gray-300 flex items-center gap-1.5">
+              <span>?</span> Brand Logos
+            </span>
           </div>
 
-          <div className="flex gap-4">
-            <button onClick={() => onNavigate('portfolio')} className="bg-gradient-to-r from-[#8A2BE2] to-[#00E5FF] text-white px-8 py-4 rounded-xl font-black uppercase tracking-widest hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(255,87,34,0.3)]">
-              View Our Work
+          <div className="flex flex-wrap items-center gap-3">
+            <button 
+              onClick={() => onNavigate('services')} 
+              className="px-7 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest bg-[#1D4ED8] hover:bg-[#2563EB] text-white border border-[#3B82F6]/50 shadow-lg shadow-[#1D4ED8]/25 transition-all flex items-center gap-2 transform hover:-translate-y-0.5"
+            >
+              <span>Explore Services</span>
+              <span>?</span>
             </button>
-            <button onClick={() => onNavigate('services')} className="bg-white/5 border border-white/10 text-white px-8 py-4 rounded-xl font-black uppercase tracking-widest hover:bg-white/10 transition-colors">
-              Our Services
+            <button 
+              onClick={() => onNavigate('portfolio')} 
+              className="px-7 py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest bg-[#111624] hover:bg-[#181E2E] text-white border border-[#1E2536] transition-all flex items-center gap-2"
+            >
+              <span>View Portfolio</span>
+              <span>??</span>
+            </button>
+            <button 
+              onClick={() => onNavigate('games')} 
+              className="px-7 py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest bg-[#111624] hover:bg-[#181E2E] text-[#60A5FA] border border-[#1E2536] transition-all flex items-center gap-2"
+            >
+              <span>Our In-House Games</span>
+              <span>??</span>
             </button>
           </div>
         </motion.div>
         
+        {/* Right Hero Poster Showcase */}
         <motion.div 
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="flex-1 flex justify-center items-center relative hidden md:flex"
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="w-full lg:w-[420px] relative"
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-[#8A2BE2] to-[#00E5FF] filter blur-[100px] opacity-20 rounded-full animate-pulse-slow"></div>
-          <motion.div 
-            animate={{ y: [-15, 15, -15] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="relative z-10 flex flex-col items-center justify-center"
-          >
-            <img src="/creovate_poster.png" alt="Creovate Poster" className="w-full max-w-sm rounded-3xl object-cover shadow-2xl drop-shadow-[0_0_40px_rgba(138,43,226,0.5)] border border-white/10" />
-          </motion.div>
+          <div className="rounded-2xl border-2 border-[#1E2536] bg-[#0E121D] overflow-hidden shadow-2xl p-3 relative group">
+            <div className="relative rounded-xl overflow-hidden border border-[#1E2536] bg-[#05060A]">
+              <img 
+                src="/creovate_poster.png" 
+                alt="Creovate Studio" 
+                className="w-full h-auto object-cover rounded-lg group-hover:scale-[1.02] transition-transform duration-500" 
+                onError={(e) => { e.currentTarget.src = '/logo.jpg'; }}
+              />
+              <div className="absolute bottom-3 left-3 right-3 bg-[#090C14]/95 border border-[#1E2536] p-3 rounded-xl flex items-center justify-between">
+                <div>
+                  <div className="text-[10px] font-mono uppercase font-bold text-[#60A5FA]">Creovate Studio</div>
+                  <div className="text-xs font-bold text-white">Full-Suite Digital & Creative Lab</div>
+                </div>
+                <div className="w-7 h-7 rounded-lg bg-[#1D4ED8] flex items-center justify-center text-white text-xs font-bold">?</div>
+              </div>
+            </div>
+
+            <div className="mt-3 p-2.5 rounded-xl bg-[#111624] border border-[#1E2536] flex items-center justify-between text-xs font-mono">
+              <span className="text-gray-400">?? In-House Games:</span>
+              <button onClick={() => onNavigate('games')} className="text-[#60A5FA] font-bold hover:underline">RedRole & Mini Mall ?</button>
+            </div>
+          </div>
         </motion.div>
       </div>
 
-      <div className="w-full bg-[#0A0D14] rounded-3xl p-10 border border-white/5 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#00E5FF] rounded-full filter blur-[150px] opacity-10 pointer-events-none"></div>
-        <h2 className="text-3xl font-black uppercase tracking-widest mb-12 text-center">Why <span className="text-[#00E5FF]">Choose Us?</span></h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="flex flex-col items-center text-center">
-            <div className="p-4 bg-[#8A2BE2]/10 rounded-2xl mb-6"><Target className="text-[#8A2BE2]" size={32} /></div>
-            <h3 className="text-xl font-bold uppercase tracking-wider mb-3">Goal Oriented</h3>
-            <p className="text-gray-400 text-sm">We design with purpose. Every thumbnail, poster, and website is crafted to maximize engagement and conversions.</p>
+      {/* 2. INFINITE MARQUEE TICKER */}
+      <div className="border-y border-[#1A2233] bg-[#0A0D15] py-3.5 -mx-4 sm:-mx-6 overflow-hidden">
+        <div className="animate-marquee whitespace-nowrap text-xs font-black tracking-[0.25em] uppercase text-gray-400">
+          <span className="mx-6 flex items-center gap-2">? STUNNING GRAPHIC DESIGN</span>
+          <span className="mx-6 flex items-center gap-2 text-white">? PRO VIDEO & REELS EDITING</span>
+          <span className="mx-6 flex items-center gap-2">? FAST & RESPONSIVE WEBSITES</span>
+          <span className="mx-6 flex items-center gap-2 text-[#60A5FA]">? REDROLE OFFLINE (PARTY GAME)</span>
+          <span className="mx-6 flex items-center gap-2">? BRAND LOGOS & POSTERS</span>
+          <span className="mx-6 flex items-center gap-2 text-[#60A5FA]">? MINI MALL TYCOON (3D SIM)</span>
+          <span className="mx-6 flex items-center gap-2">? STUNNING GRAPHIC DESIGN</span>
+          <span className="mx-6 flex items-center gap-2 text-white">? PRO VIDEO & REELS EDITING</span>
+          <span className="mx-6 flex items-center gap-2">? FAST & RESPONSIVE WEBSITES</span>
+          <span className="mx-6 flex items-center gap-2 text-[#60A5FA]">? REDROLE OFFLINE (PARTY GAME)</span>
+        </div>
+      </div>
+
+      {/* 3. STATS & CREDIBILITY GRID */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div className="p-5 rounded-2xl bg-[#090C12] border border-[#1A2233] hover:border-[#1D4ED8] transition-colors">
+          <h4 className="font-display text-4xl font-black text-[#60A5FA] mb-1">50+</h4>
+          <p className="text-xs font-mono text-gray-300 font-bold uppercase">Projects Delivered</p>
+          <p className="text-[10px] text-gray-500 mt-0.5">Posters, Videos & Web</p>
+        </div>
+        <div className="p-5 rounded-2xl bg-[#090C12] border border-[#1A2233] hover:border-[#1D4ED8] transition-colors">
+          <h4 className="font-display text-4xl font-black text-white mb-1">100%</h4>
+          <p className="text-xs font-mono text-gray-300 font-bold uppercase">Satisfaction Rate</p>
+          <p className="text-[10px] text-gray-500 mt-0.5">Direct Collaboration</p>
+        </div>
+        <div className="p-5 rounded-2xl bg-[#090C12] border border-[#1A2233] hover:border-[#1D4ED8] transition-colors">
+          <h4 className="font-display text-4xl font-black text-white mb-1">24h</h4>
+          <p className="text-xs font-mono text-gray-300 font-bold uppercase">Express Turnaround</p>
+          <p className="text-[10px] text-gray-500 mt-0.5">Fast-track delivery</p>
+        </div>
+        <div className="p-5 rounded-2xl bg-[#090C12] border border-[#1A2233] hover:border-[#1D4ED8] transition-colors">
+          <h4 className="font-display text-4xl font-black text-[#60A5FA] mb-1">100K+</h4>
+          <p className="text-xs font-mono text-gray-300 font-bold uppercase">In-House Installs</p>
+          <p className="text-[10px] text-gray-500 mt-0.5">Player community</p>
+        </div>
+      </div>
+
+      {/* 4. THE 3 CORE PILLARS (WHY CHOOSE US) */}
+      <div className="w-full bg-[#0E121D] rounded-3xl p-8 sm:p-10 border border-[#1A2233]">
+        <div className="text-center max-w-xl mx-auto mb-10">
+          <span className="font-mono text-xs text-[#60A5FA] uppercase font-bold">Why Creovate Studio</span>
+          <h2 className="font-display text-3xl font-black uppercase text-white mt-1">Built to Make You Stand Out</h2>
+          <p className="text-xs text-gray-400 mt-2">We don't use generic templates. Everything is custom crafted for maximum engagement.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="solid-card rounded-2xl border border-[#1A2233] bg-[#090C12] p-6">
+            <div className="w-12 h-12 rounded-xl bg-[#1D4ED8]/20 border border-[#3B82F6]/40 flex items-center justify-center text-xl mb-4 font-bold text-[#60A5FA]">
+              01
+            </div>
+            <h3 className="font-display text-lg font-bold uppercase text-white mb-2">High-Retention Video Hooks</h3>
+            <p className="text-xs text-gray-400 leading-relaxed mb-4">
+              90% of viewers leave in the first 3 seconds. Our video editing is crafted with sound effects, dynamic subtitles, and motion pacing that hold attention.
+            </p>
+            <div className="text-[11px] font-mono text-[#60A5FA]">? Hook Rate Optimization</div>
           </div>
-          <div className="flex flex-col items-center text-center">
-            <div className="p-4 bg-[#00E5FF]/10 rounded-2xl mb-6"><Zap className="text-[#00E5FF]" size={32} /></div>
-            <h3 className="text-xl font-bold uppercase tracking-wider mb-3">Lightning Fast</h3>
-            <p className="text-gray-400 text-sm">Strict deadlines? No problem. We deliver premium quality assets with industry-leading turnaround times.</p>
+
+          <div className="solid-card rounded-2xl border border-[#1A2233] bg-[#090C12] p-6">
+            <div className="w-12 h-12 rounded-xl bg-[#1D4ED8]/20 border border-[#3B82F6]/40 flex items-center justify-center text-xl mb-4 font-bold text-[#60A5FA]">
+              02
+            </div>
+            <h3 className="font-display text-lg font-bold uppercase text-white mb-2">Signature Brand Architecture</h3>
+            <p className="text-xs text-gray-400 leading-relaxed mb-4">
+              From crisp modern logo marks to high-conversion product posters, we give your brand an authoritative look that clients trust immediately.
+            </p>
+            <div className="text-[11px] font-mono text-[#60A5FA]">? Distinct Visual Identity</div>
           </div>
-          <div className="flex flex-col items-center text-center">
-            <div className="p-4 bg-green-400/10 rounded-2xl mb-6"><Award className="text-green-400" size={32} /></div>
-            <h3 className="text-xl font-bold uppercase tracking-wider mb-3">Premium Quality</h3>
-            <p className="text-gray-400 text-sm">Our modern designs and AI-powered workflows ensure you always stay one step ahead of the competition.</p>
+
+          <div className="solid-card rounded-2xl border border-[#1A2233] bg-[#090C12] p-6">
+            <div className="w-12 h-12 rounded-xl bg-[#1D4ED8]/20 border border-[#3B82F6]/40 flex items-center justify-center text-xl mb-4 font-bold text-[#60A5FA]">
+              03
+            </div>
+            <h3 className="font-display text-lg font-bold uppercase text-white mb-2">High-Speed Modern Web</h3>
+            <p className="text-xs text-gray-400 leading-relaxed mb-4">
+              We design and code lightning-fast web experiences built with React and Tailwind that look stunning on mobile and desktop without lag.
+            </p>
+            <div className="text-[11px] font-mono text-[#60A5FA]">? 100/100 Performance UX</div>
           </div>
         </div>
       </div>
 
-      {/* NEW: Our Process Section */}
-      <div className="w-full bg-[#05070A] rounded-3xl p-10 border border-white/5 relative overflow-hidden mt-12">
-        <h2 className="text-3xl font-black uppercase tracking-widest mb-12 text-center">How We <span className="text-[#8A2BE2]">Work</span></h2>
-        <div className="flex flex-col md:flex-row justify-center items-start gap-8 relative z-10">
-          <div className="flex-1 flex flex-col items-center text-center">
-            <div className="w-16 h-16 rounded-full bg-[#8A2BE2]/20 flex items-center justify-center text-2xl font-black text-[#8A2BE2] mb-4">1</div>
-            <h3 className="text-xl font-bold uppercase tracking-wider mb-2">Discuss</h3>
-            <p className="text-gray-400 text-sm">We understand your brand, goals, and vision.</p>
+      {/* 5. DETAILED SERVICES BENTO GRID */}
+      <div>
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span className="font-mono text-xs text-[#60A5FA] uppercase font-bold">Services & Deliverables</span>
+            <h2 className="font-display text-3xl font-black uppercase text-white mt-1">Our Core Services</h2>
           </div>
-          <div className="hidden md:block w-16 h-[2px] bg-white/10 mt-8"></div>
-          <div className="flex-1 flex flex-col items-center text-center">
-            <div className="w-16 h-16 rounded-full bg-[#00E5FF]/20 flex items-center justify-center text-2xl font-black text-[#00E5FF] mb-4">2</div>
-            <h3 className="text-xl font-bold uppercase tracking-wider mb-2">Create</h3>
-            <p className="text-gray-400 text-sm">Our experts design and edit your custom assets.</p>
+          <button onClick={() => onNavigate('services')} className="text-xs font-mono text-[#60A5FA] hover:underline">
+            View All Plans & Pricing ?
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Service 1 */}
+          <div className="solid-card rounded-2xl border border-[#1A2233] bg-[#0E121D] p-7 flex flex-col justify-between">
+            <div>
+              <div className="flex justify-between items-center mb-6">
+                <span className="w-12 h-12 rounded-xl bg-[#1D4ED8]/20 border border-[#3B82F6]/40 flex items-center justify-center text-2xl">
+                  ??
+                </span>
+                <span className="px-2.5 py-1 rounded bg-[#111624] text-[#60A5FA] font-mono text-[10px] font-bold">FAST DELIVERY</span>
+              </div>
+              <h3 className="font-display text-2xl font-bold uppercase text-white mb-2">Graphic Design & Branding</h3>
+              <p className="text-xs text-gray-400 leading-relaxed mb-6">
+                Eye-catching visuals tailored to convert viewers into paying clients and loyal followers.
+              </p>
+              
+              <div className="space-y-2 mb-8 text-xs font-mono text-gray-300">
+                <div className="flex items-center gap-2"><span className="text-[#60A5FA]">?</span> Brand Logos & Identity Kits</div>
+                <div className="flex items-center gap-2"><span className="text-[#60A5FA]">?</span> Promotional Posters & Banners</div>
+                <div className="flex items-center gap-2"><span className="text-[#60A5FA]">?</span> Social Media Ad Creatives</div>
+                <div className="flex items-center gap-2"><span className="text-[#60A5FA]">?</span> High CTR YouTube Thumbnails</div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-[#1E2536] flex items-center justify-between">
+              <span className="text-xs font-bold text-gray-400">Custom Scope</span>
+              <button onClick={() => onNavigate('services')} className="px-4 py-2 rounded-lg bg-[#1D4ED8] hover:bg-[#2563EB] text-white font-bold text-xs uppercase transition-colors">
+                Book Design ?
+              </button>
+            </div>
           </div>
-          <div className="hidden md:block w-16 h-[2px] bg-white/10 mt-8"></div>
-          <div className="flex-1 flex flex-col items-center text-center">
-            <div className="w-16 h-16 rounded-full bg-[#FF00FF]/20 flex items-center justify-center text-2xl font-black text-[#00E5FF] mb-4">3</div>
-            <h3 className="text-xl font-bold uppercase tracking-wider mb-2">Deliver</h3>
-            <p className="text-gray-400 text-sm">You receive premium, ready-to-use visual content.</p>
+
+          {/* Service 2 */}
+          <div className="solid-card rounded-2xl border-2 border-[#1D4ED8] bg-[#0E121D] p-7 flex flex-col justify-between relative shadow-xl">
+            <div className="absolute -top-3 right-6 bg-[#1D4ED8] text-white text-[9px] font-mono font-black uppercase px-3 py-1 rounded-full shadow-md">
+              MOST IN-DEMAND
+            </div>
+
+            <div>
+              <div className="flex justify-between items-center mb-6">
+                <span className="w-12 h-12 rounded-xl bg-[#1D4ED8] text-white flex items-center justify-center text-2xl shadow-md">
+                  ??
+                </span>
+                <span className="px-2.5 py-1 rounded bg-[#111624] text-white font-mono text-[10px] font-bold">4K 60FPS</span>
+              </div>
+              <h3 className="font-display text-2xl font-bold uppercase text-white mb-2">Pro Video & Reels Editing</h3>
+              <p className="text-xs text-gray-400 leading-relaxed mb-6">
+                High-retention editing tailored to trigger the Instagram, TikTok, and YouTube algorithms.
+              </p>
+              
+              <div className="space-y-2 mb-8 text-xs font-mono text-gray-300">
+                <div className="flex items-center gap-2"><span className="text-[#60A5FA]">?</span> Instagram & TikTok Reels (9:16)</div>
+                <div className="flex items-center gap-2"><span className="text-[#60A5FA]">?</span> YouTube Long-Form & Podcasts</div>
+                <div className="flex items-center gap-2"><span className="text-[#60A5FA]">?</span> Sound FX & Dynamic Subtitles</div>
+                <div className="flex items-center gap-2"><span className="text-[#60A5FA]">?</span> Color Grading & Motion Graphics</div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-[#1E2536] flex items-center justify-between">
+              <span className="text-xs font-bold text-[#60A5FA]">Fast 24-48h</span>
+              <button onClick={() => onNavigate('services')} className="px-4 py-2 rounded-lg bg-[#1D4ED8] hover:bg-[#2563EB] text-white font-bold text-xs uppercase transition-colors">
+                Book Video ?
+              </button>
+            </div>
+          </div>
+
+          {/* Service 3 */}
+          <div className="solid-card rounded-2xl border border-[#1A2233] bg-[#0E121D] p-7 flex flex-col justify-between">
+            <div>
+              <div className="flex justify-between items-center mb-6">
+                <span className="w-12 h-12 rounded-xl bg-[#1D4ED8]/20 border border-[#3B82F6]/40 flex items-center justify-center text-2xl">
+                  ??
+                </span>
+                <span className="px-2.5 py-1 rounded bg-[#111624] text-[#60A5FA] font-mono text-[10px] font-bold">CLEAN CODE</span>
+              </div>
+              <h3 className="font-display text-2xl font-bold uppercase text-white mb-2">Web Design & Development</h3>
+              <p className="text-xs text-gray-400 leading-relaxed mb-6">
+                Custom responsive websites engineered for speed, conversions, and seamless mobile UX.
+              </p>
+              
+              <div className="space-y-2 mb-8 text-xs font-mono text-gray-300">
+                <div className="flex items-center gap-2"><span className="text-[#60A5FA]">?</span> React + Tailwind Web Architecture</div>
+                <div className="flex items-center gap-2"><span className="text-[#60A5FA]">?</span> Agency & Business Landing Pages</div>
+                <div className="flex items-center gap-2"><span className="text-[#60A5FA]">?</span> Custom Admin Portals & CMS</div>
+                <div className="flex items-center gap-2"><span className="text-[#60A5FA]">?</span> Vercel Deployment & Domain Setup</div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-[#1E2536] flex items-center justify-between">
+              <span className="text-xs font-bold text-gray-400">Full Setup</span>
+              <button onClick={() => onNavigate('services')} className="px-4 py-2 rounded-lg bg-[#1D4ED8] hover:bg-[#2563EB] text-white font-bold text-xs uppercase transition-colors">
+                Get Website ?
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* NEW: Stats Section */}
-      <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
-        <div className="bg-[#0A0D14] border border-white/5 p-6 rounded-2xl text-center">
-          <h4 className="text-4xl font-black text-white mb-2">50+</h4>
-          <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Happy Clients</p>
+      {/* 6. HOW WE WORK (4-STEP WORKFLOW) */}
+      <div className="w-full bg-[#0B0E16] rounded-3xl p-8 sm:p-10 border border-[#1A2233]">
+        <div className="text-center max-w-xl mx-auto mb-10">
+          <span className="font-mono text-xs text-[#60A5FA] uppercase font-bold">Direct Process</span>
+          <h2 className="font-display text-3xl font-black uppercase text-white mt-1">How We Work With You</h2>
+          <p className="text-xs text-gray-400 mt-2">Fast, direct, and zero unnecessary meetings.</p>
         </div>
-        <div className="bg-[#0A0D14] border border-white/5 p-6 rounded-2xl text-center">
-          <h4 className="text-4xl font-black text-[#00E5FF] mb-2">100%</h4>
-          <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Satisfaction</p>
-        </div>
-        <div className="bg-[#0A0D14] border border-white/5 p-6 rounded-2xl text-center">
-          <h4 className="text-4xl font-black text-[#8A2BE2] mb-2">24h</h4>
-          <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Fast Delivery</p>
-        </div>
-        <div className="bg-[#0A0D14] border border-white/5 p-6 rounded-2xl text-center">
-          <h4 className="text-4xl font-black text-[#00E5FF] mb-2">Pro</h4>
-          <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Quality</p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="p-5 rounded-2xl bg-[#090C12] border border-[#1A2233] text-left">
+            <div className="w-10 h-10 rounded-xl bg-[#111624] border border-[#1E2536] text-[#60A5FA] font-display font-black text-sm flex items-center justify-center mb-4">
+              01
+            </div>
+            <h4 className="font-display font-bold text-base uppercase text-white mb-1.5">Share Your Vision</h4>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Drop us your raw footage, poster reference, or web brief via Instagram or our contact tab.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-[#090C12] border border-[#1A2233] text-left">
+            <div className="w-10 h-10 rounded-xl bg-[#111624] border border-[#1E2536] text-[#60A5FA] font-display font-black text-sm flex items-center justify-center mb-4">
+              02
+            </div>
+            <h4 className="font-display font-bold text-base uppercase text-white mb-1.5">First Draft in 48h</h4>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Our experts craft the initial video cut or design draft and deliver it for your review.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-[#090C12] border border-[#1A2233] text-left">
+            <div className="w-10 h-10 rounded-xl bg-[#111624] border border-[#1E2536] text-[#60A5FA] font-display font-black text-sm flex items-center justify-center mb-4">
+              03
+            </div>
+            <h4 className="font-display font-bold text-base uppercase text-white mb-1.5">Polish & Refine</h4>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              We fine-tune the colors, sound design, pacing, and graphics based on your feedback.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-[#090C12] border border-[#1A2233] text-left">
+            <div className="w-10 h-10 rounded-xl bg-[#111624] border border-[#1E2536] text-[#60A5FA] font-display font-black text-sm flex items-center justify-center mb-4">
+              04
+            </div>
+            <h4 className="font-display font-bold text-base uppercase text-white mb-1.5">Final Launch</h4>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Receive full high-res 4K deliverables, source assets, or live deployed web platforms.
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* NEW: Final CTA Banner */}
-      <div className="w-full bg-gradient-to-r from-[#8A2BE2]/20 to-[#00E5FF]/20 rounded-3xl p-12 border border-white/10 text-center mt-12 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/logo.jpg')] opacity-5 bg-cover bg-center"></div>
-        <h2 className="text-4xl font-black uppercase tracking-widest mb-4 relative z-10">Ready to Elevate Your Brand?</h2>
-        <p className="text-gray-300 font-bold mb-8 relative z-10 max-w-xl mx-auto">Stop settling for average visuals. Let our team of expert designers and editors bring your vision to life.</p>
-        <button onClick={() => onNavigate('services')} className="relative z-10 bg-white text-black px-10 py-4 rounded-xl font-black uppercase tracking-widest hover:bg-gray-200 transition-colors shadow-2xl">
-          Book a Service Now
+      {/* 7. IN-HOUSE GAMES SPOTLIGHT BANNER */}
+      <div className="rounded-2xl border border-[#1E2536] bg-[#0E121D] p-8 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="flex items-center gap-5">
+          <div className="w-16 h-16 rounded-2xl bg-[#111624] border border-[#1E2536] flex items-center justify-center text-3xl shadow-inner">
+            ??
+          </div>
+          <div>
+            <div className="text-[10px] font-mono uppercase font-bold text-[#60A5FA]">In-House Game Development</div>
+            <h3 className="font-display text-2xl font-black uppercase text-white">We Also Build & Publish Games</h3>
+            <p className="text-xs text-gray-400 mt-1 max-w-md">Experience our original creations: <strong>RedRole Offline</strong> & <strong>Mini Mall Tycoon</strong>.</p>
+          </div>
+        </div>
+        <button 
+          onClick={() => onNavigate('games')} 
+          className="px-6 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#1D4ED8] hover:bg-[#2563EB] text-white border border-[#3B82F6]/50 shadow-md transition-all whitespace-nowrap"
+        >
+          Play Creovate Games ?
         </button>
       </div>
+
+
+
+      {/* 9. FAQ ACCORDION */}
+      <div className="w-full">
+        <div className="text-center max-w-xl mx-auto mb-10">
+          <span className="font-mono text-xs text-[#60A5FA] uppercase font-bold">Got Questions?</span>
+          <h2 className="font-display text-3xl font-black uppercase text-white mt-1">Frequently Asked Questions</h2>
+        </div>
+
+        <div className="max-w-3xl mx-auto space-y-3">
+          {[
+            {
+              q: "How fast do you deliver video edits and graphic designs?",
+              a: "Standard video edits and promotional posters are delivered within 24 to 48 hours. For urgent projects, express turnaround is also available."
+            },
+            {
+              q: "Can we request revisions if we need changes?",
+              a: "Yes, absolutely! We want you to be 100% satisfied with the final asset. Minor revisions, text tweaks, color adjustments, and pacing edits are included."
+            },
+            {
+              q: "Are RedRole and Mini Mall Tycoon free to play?",
+              a: "Yes! Both games are developed in-house by Creovate Studio. You can download the Android APK from our 'Our Games' tab or play in your browser instantly."
+            },
+            {
+              q: "How do we start a project?",
+              a: "Simply reach out via Instagram DM at @creov.atestudio or submit a service request through our website. We typically reply within minutes!"
+            }
+          ].map((faq, i) => (
+            <div key={i} className="rounded-xl border border-[#1A2233] bg-[#0E121D] overflow-hidden">
+              <button 
+                onClick={() => toggleFaq(i)}
+                className="w-full p-5 text-left font-display font-bold text-sm uppercase text-white flex justify-between items-center hover:bg-white/[0.02] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="text-lg text-[#60A5FA] font-mono">{openFaq === i ? '?' : '+'}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-5 text-xs text-gray-400 leading-relaxed border-t border-[#1A2233] pt-3">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 10. FINAL CTA BANNER */}
+      <div className="max-w-3xl mx-auto w-full text-center rounded-3xl border-2 border-[#1D4ED8] bg-[#090C12] p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#172554] text-[#93C5FD] text-[10px] font-mono font-bold uppercase mb-4">
+          <span>READY TO ELEVATE YOUR BRAND?</span>
+        </div>
+        <h2 className="font-display text-3xl sm:text-4xl font-black uppercase text-white mb-4">
+          Let's Build Something <span className="text-[#3B82F6]">Extraordinary</span>
+        </h2>
+        <p className="text-xs sm:text-sm text-gray-300 leading-relaxed max-w-lg mx-auto mb-8">
+          Whether you need viral reels that explode your reach, posters that captivate, or a high-converting website, Creovate Studio is ready.
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <a 
+            href="https://instagram.com/creov.atestudio" 
+            target="_blank" 
+            rel="noreferrer" 
+            className="px-8 py-4 rounded-xl font-black text-xs uppercase tracking-widest bg-[#1D4ED8] hover:bg-[#2563EB] text-white border border-[#3B82F6]/50 shadow-xl shadow-[#1D4ED8]/30 transition-all flex items-center gap-2"
+          >
+            <span>Chat on Instagram (@creov.atestudio)</span>
+            <span>?</span>
+          </a>
+          <button 
+            onClick={() => onNavigate('services')} 
+            className="px-7 py-4 rounded-xl font-bold text-xs uppercase tracking-widest bg-[#111624] hover:bg-[#181E2E] text-white border border-[#1E2536] transition-all"
+          >
+            Book a Service Now
+          </button>
+        </div>
+      </div>
+
     </div>
   );
 }
@@ -337,15 +675,15 @@ function ServicesTab({ services, loading }) {
     setSubmitting(false);
   };
 
-  if (loading) return <div className="text-center py-20"><Loader2 className="animate-spin mx-auto text-[#8A2BE2]" size={40} /></div>;
+  if (loading) return <div className="text-center py-20"><Loader2 className="animate-spin mx-auto text-[#3B82F6]" size={40} /></div>;
   if (!services || services.length === 0) return <div className="text-center py-20 text-gray-500">No services available. Init DB from Admin Panel.</div>;
 
   return (
     <div className="flex flex-col items-center justify-center flex-1 w-full">
-      <h2 className="text-4xl font-black uppercase tracking-widest mb-4 text-center">
-        Our <span className="text-[#8A2BE2]">Services</span>
+      <h2 className="text-4xl font-black uppercase tracking-widest mb-4 text-center font-display">
+        Our <span className="text-[#3B82F6]">Services</span>
       </h2>
-      <p className="text-gray-400 font-bold tracking-widest text-sm uppercase mb-12 text-center max-w-lg">
+      <p className="text-gray-400 font-bold tracking-widest text-sm uppercase mb-12 text-center max-w-lg font-mono">
         Premium designs and edits for your brand.
       </p>
       
@@ -431,26 +769,26 @@ function PortfolioTab() {
 
   return (
     <div className="flex flex-col items-center flex-1 w-full">
-      <h2 className="text-4xl font-black uppercase tracking-widest mb-4 text-center">
-        Our <span className="text-[#00E5FF]">Portfolio</span>
+      <h2 className="text-4xl font-black uppercase tracking-widest mb-4 text-center font-display">
+        Our <span className="text-[#3B82F6]">Portfolio</span>
       </h2>
-      <p className="text-gray-400 font-bold tracking-widest text-sm uppercase mb-12 text-center max-w-lg">
+      <p className="text-gray-400 font-bold tracking-widest text-sm uppercase mb-12 text-center max-w-lg font-mono">
         Explore our recent work.
         </p>
         
         <div className="w-full max-w-6xl mb-8 flex flex-col items-center space-y-4">
           <div className="flex flex-wrap justify-center gap-2">
-            <button onClick={() => { setActiveCat("All"); setActiveSubcat("All"); setActiveNiche("All"); }} className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider ${activeCat === "All" ? 'bg-[#00E5FF] text-black' : 'bg-white/5 text-gray-400 hover:bg-white/10'}`}>All</button>
+            <button onClick={() => { setActiveCat("All"); setActiveSubcat("All"); setActiveNiche("All"); }} className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider ${activeCat === "All" ? 'bg-[#1D4ED8] text-white shadow-md' : 'bg-[#111624] text-gray-400 hover:text-white border border-[#1E2536]'}`}>All</button>
             {PORTFOLIO_CATEGORIES.map(c => (
-              <button key={c.name} onClick={() => { setActiveCat(c.name); setActiveSubcat("All"); setActiveNiche("All"); }} className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider ${activeCat === c.name ? 'bg-[#00E5FF] text-black' : 'bg-white/5 text-gray-400 hover:bg-white/10'}`}>{c.name}</button>
+              <button key={c.name} onClick={() => { setActiveCat(c.name); setActiveSubcat("All"); setActiveNiche("All"); }} className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider ${activeCat === c.name ? 'bg-[#1D4ED8] text-white shadow-md' : 'bg-[#111624] text-gray-400 hover:text-white border border-[#1E2536]'}`}>{c.name}</button>
             ))}
           </div>
           
           {activeCat !== "All" && PORTFOLIO_CATEGORIES.find(c => c.name === activeCat)?.subcategories.length > 0 && (
             <div className="flex flex-wrap justify-center gap-2">
-              <button onClick={() => { setActiveSubcat("All"); setActiveNiche("All"); }} className={`px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider ${activeSubcat === "All" ? 'bg-[#8A2BE2] text-white' : 'bg-white/5 text-gray-400 hover:bg-white/10'}`}>All {activeCat}</button>
+              <button onClick={() => { setActiveSubcat("All"); setActiveNiche("All"); }} className={`px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider ${activeSubcat === "All" ? 'bg-[#2563EB] text-white' : 'bg-[#111624] text-gray-400 hover:text-white border border-[#1E2536]'}`}>All {activeCat}</button>
               {PORTFOLIO_CATEGORIES.find(c => c.name === activeCat).subcategories.map(s => (
-                <button key={s.name} onClick={() => { setActiveSubcat(s.name); setActiveNiche("All"); }} className={`px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider ${activeSubcat === s.name ? 'bg-[#8A2BE2] text-white' : 'bg-white/5 text-gray-400 hover:bg-white/10'}`}>{s.name}</button>
+                <button key={s.name} onClick={() => { setActiveSubcat(s.name); setActiveNiche("All"); }} className={`px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider ${activeSubcat === s.name ? 'bg-[#2563EB] text-white' : 'bg-[#111624] text-gray-400 hover:text-white border border-[#1E2536]'}`}>{s.name}</button>
               ))}
             </div>
           )}
@@ -466,7 +804,7 @@ function PortfolioTab() {
         </div>
       
       {loading ? (
-        <div className="flex items-center gap-3 text-[#00E5FF] mt-10">
+        <div className="flex items-center gap-3 text-[#3B82F6] mt-10 font-mono">
           <Loader2 className="animate-spin" size={32} />
           <span className="font-bold tracking-widest uppercase">Loading Portfolio...</span>
         </div>
@@ -501,10 +839,10 @@ function PortfolioTab() {
                 const InnerContent = () => (
                   <>
                     {isLinkOnly ? (
-                      <div className="w-full aspect-video flex flex-col items-center justify-center p-6 bg-[#05070A] group-hover:bg-[#0A0D14] transition-colors">
-                        <Globe className="text-[#00E5FF] mb-4 group-hover:scale-110 transition-transform" size={48} />
+                      <div className="w-full aspect-video flex flex-col items-center justify-center p-6 bg-[#0E121D] group-hover:bg-[#111624] transition-colors border border-[#1A2233] rounded-xl">
+                        <Globe className="text-[#3B82F6] mb-4 group-hover:scale-110 transition-transform" size={48} />
                         <h4 className="text-white font-bold">{title || "Visit Website"}</h4>
-                        <p className="text-[#00E5FF] text-xs font-bold uppercase mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Click to Open</p>
+                        <p className="text-[#60A5FA] text-xs font-bold uppercase mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Click to Open</p>
                       </div>
                     ) : media.resource_type === 'video' ? (
                       <video 
@@ -552,35 +890,41 @@ function PortfolioTab() {
 
 function GamesTab({ onPlayWeb }) {
   return (
-    <div className="flex flex-col items-center justify-center flex-1 w-full max-w-5xl mx-auto px-4">
-      <h2 className="text-4xl font-black uppercase tracking-widest mb-4 text-center">
-        Our <span className="text-[#00E5FF]">Games</span>
-      </h2>
-      <p className="text-gray-400 font-bold tracking-widest text-sm uppercase mb-12 text-center max-w-lg">
-        Download and play our exclusive creations.
-      </p>
+    <div className="flex flex-col items-center justify-center flex-1 w-full max-w-5xl mx-auto px-4 py-6">
+      <div className="text-center max-w-xl mx-auto mb-12">
+        <span className="font-mono text-xs text-[#60A5FA] uppercase font-bold">Creovate Games Studio</span>
+        <h2 className="font-display text-4xl font-black uppercase tracking-tight text-white mt-1">
+          Our In-House <span className="text-[#3B82F6]">Games</span>
+        </h2>
+        <p className="text-gray-400 font-mono text-xs uppercase mt-2">
+          Download the Android APK or play in browser. (Strictly 2 Official Titles)
+        </p>
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
         {/* REDROLE GAME CARD */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="glass-panel p-8 rounded-3xl text-center relative border border-white/10 shadow-[0_0_30px_rgba(138,43,226,0.3)] bg-[#0A0D14]/80 flex flex-col items-center"
+          className="solid-card rounded-2xl border border-[#1A2233] bg-[#0E121D] p-8 text-center flex flex-col items-center shadow-xl"
         >
-          <div className="w-24 h-24 mb-6 relative">
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#8A2BE2] to-[#00E5FF] rounded-2xl blur-lg opacity-50"></div>
-            <img src="/logo.jpg" alt="RedRole" className="w-full h-full object-cover rounded-2xl border border-white/20 relative z-10"/>
+          <div className="w-24 h-24 mb-6 rounded-2xl bg-[#111624] border-2 border-[#1E2536] p-2 overflow-hidden shadow-lg">
+            <img src="/logo.jpg" alt="RedRole" className="w-full h-full object-cover rounded-xl"/>
           </div>
-          <h3 className="text-2xl font-black mb-2 tracking-widest uppercase text-white">RedRole</h3>
-          <p className="text-gray-400 font-bold tracking-widest text-[10px] uppercase mb-8">The Ultimate Offline Party Hub</p>
+          <div className="flex items-center gap-2 mb-2">
+            <span className="px-2.5 py-0.5 rounded bg-[#1D4ED8] text-white font-mono text-[10px] font-bold uppercase">Party Game</span>
+            <span className="px-2.5 py-0.5 rounded bg-[#111624] text-gray-300 border border-[#1E2536] font-mono text-[10px]">Offline Multi</span>
+          </div>
+          <h3 className="font-display text-2xl font-black uppercase text-white tracking-wide">RedRole</h3>
+          <p className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-8">The Ultimate Offline Party Hub</p>
           
           <div className="w-full flex flex-col gap-3 mt-auto">
-            <a href="/CreovateGames.apk" download="CreovateGames.apk" className="w-full bg-[#8A2BE2]/20 border border-[#8A2BE2]/50 text-[#8A2BE2] py-4 rounded-xl font-black tracking-widest text-xs uppercase flex items-center justify-center gap-2 transition-all hover:bg-[#8A2BE2] hover:text-white group">
-              <Download size={18} className="group-hover:animate-bounce" /> Android APK
+            <a href="/CreovateGames.apk" download="CreovateGames.apk" className="w-full bg-[#1D4ED8] hover:bg-[#2563EB] border border-[#3B82F6]/50 text-white py-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-md group">
+              <Download size={18} className="group-hover:animate-bounce" /> Download Android APK
             </a>
-            <button onClick={onPlayWeb} className="w-full bg-white/5 border border-white/10 text-white py-4 rounded-xl font-black tracking-widest text-xs uppercase flex items-center justify-center gap-2 transition-all hover:bg-white/10">
-              <Smartphone size={18} className="text-[#00E5FF]" /> Play in Browser (iOS)
+            <button onClick={onPlayWeb} className="w-full bg-[#111624] hover:bg-[#181E2E] border border-[#1E2536] text-gray-300 py-3.5 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all">
+              <Smartphone size={18} className="text-[#60A5FA]" /> Play in Browser (iOS)
             </button>
           </div>
         </motion.div>
@@ -590,22 +934,24 @@ function GamesTab({ onPlayWeb }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="glass-panel p-8 rounded-3xl text-center relative border border-white/10 shadow-[0_0_30px_rgba(0,229,255,0.3)] bg-[#0A0D14]/80 flex flex-col items-center"
+          className="solid-card rounded-2xl border border-[#1A2233] bg-[#0E121D] p-8 text-center flex flex-col items-center shadow-xl"
         >
-          <div className="w-24 h-24 mb-6 relative flex items-center justify-center bg-black/50 rounded-2xl border border-white/10 shadow-2xl">
-            <Gamepad2 size={40} className="text-[#00E5FF]"/>
+          <div className="w-24 h-24 mb-6 rounded-2xl bg-[#111624] border-2 border-[#1E2536] flex items-center justify-center text-4xl shadow-lg">
+            <Gamepad2 size={40} className="text-[#60A5FA]"/>
           </div>
-          <h3 className="text-2xl font-black mb-2 tracking-widest uppercase text-white">Mini Mall Tycoon</h3>
-          <p className="text-gray-400 font-bold tracking-widest text-[10px] uppercase mb-2">Build & Manage Your Empire</p>
-          <span className="text-[10px] bg-[#00E5FF]/20 text-[#00E5FF] px-2 py-1 rounded font-bold tracking-widest mb-8">277 MB</span>
+          <div className="flex items-center gap-2 mb-2">
+            <span className="px-2.5 py-0.5 rounded bg-[#1D4ED8] text-white font-mono text-[10px] font-bold uppercase">Simulation</span>
+            <span className="px-2.5 py-0.5 rounded bg-[#111624] text-gray-300 border border-[#1E2536] font-mono text-[10px]">277 MB APK</span>
+          </div>
+          <h3 className="font-display text-2xl font-black uppercase text-white tracking-wide">Mini Mall Tycoon</h3>
+          <p className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-8">Build & Manage Your Empire</p>
           
           <div className="w-full flex flex-col gap-3 mt-auto">
-            <a href="https://www.mediafire.com/file/nt7icoxcejutlkv/MiniMallTycoon_v1.1.apk/file" target="_blank" rel="noreferrer" className="w-full bg-[#00E5FF]/20 border border-[#00E5FF]/50 text-[#00E5FF] py-4 rounded-xl font-black tracking-widest text-xs uppercase flex items-center justify-center gap-2 transition-all hover:bg-[#00E5FF] hover:text-black group">
-              <Download size={18} className="group-hover:animate-bounce" /> Download APK
+            <a href="https://www.mediafire.com/file/nt7icoxcejutlkv/MiniMallTycoon_v1.1.apk/file" target="_blank" rel="noreferrer" className="w-full bg-[#1D4ED8] hover:bg-[#2563EB] border border-[#3B82F6]/50 text-white py-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-md group">
+              <Download size={18} className="group-hover:animate-bounce" /> Download APK (277 MB)
             </a>
           </div>
         </motion.div>
-
       </div>
     </div>
   );
@@ -1128,7 +1474,7 @@ function ContactTab({ contacts }) {
     if (p.includes('insta')) return <MessageCircle size={24} className="text-purple-500" />;
     if (p.includes('mail') || p.includes('email')) return <Mail size={24} className="text-red-400" />;
     if (p.includes('whatsapp') || p.includes('phone') || p.includes('call')) return <Smartphone size={24} className="text-green-400" />;
-    return <MessageCircle size={24} className="text-[#00E5FF]" />;
+    return <MessageCircle size={24} className="text-[#3B82F6]" />;
   };
 
   const formatLink = (url) => {
@@ -1150,7 +1496,7 @@ function ContactTab({ contacts }) {
     <div className="flex flex-col items-center justify-center flex-1 w-full">
       <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-12">
         <div>
-          <h2 className="text-4xl font-black uppercase tracking-widest mb-6">Let's build<br/><span className="text-[#00E5FF]">Something Great.</span></h2>
+          <h2 className="text-4xl font-black uppercase tracking-widest mb-6 font-display">Let's build<br/><span className="text-[#3B82F6]">Something Great.</span></h2>
           <div className="space-y-4">
             {contacts && contacts.map(c => {
               const content = (
