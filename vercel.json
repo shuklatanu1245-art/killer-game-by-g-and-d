@@ -1,0 +1,22 @@
+{
+  "headers": [
+    {
+      "source": "/gwalior-electronics-version.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/gwalior-electronics-android", "destination": "/index.html" },
+    { "source": "/gwalior-electronics-pc", "destination": "/index.html" },
+    { "source": "/gwalior-electronics", "destination": "/index.html" },
+    { "source": "/games", "destination": "/index.html" },
+    { "source": "/portfolio", "destination": "/index.html" },
+    { "source": "/services", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" }
+  ]
+}

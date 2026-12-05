@@ -1,7 +1,41 @@
 import React, { useState, useEffect } from 'react';
-import { Download, Gamepad2, Users, Star, Smartphone, Image as ImageIcon, Layout, Code, Video, MessageCircle, Send, ShieldCheck, Mail, Lock, ChevronRight, CheckCircle2, Upload, Loader2, Target, Zap, Award, Trash2, Plus, X } from 'lucide-react';
+import { Download, Gamepad2, Users, Star, Smartphone, Monitor, AlertTriangle, ArrowLeft, Image as ImageIcon, Layout, Code, Video, MessageCircle, Send, ShieldCheck, Mail, Lock, ChevronRight, CheckCircle2, Upload, Loader2, Target, Zap, Award, Trash2, Plus, X, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Globe } from 'lucide-react';
+
+const TAB_PATHS = {
+  home: '/',
+  services: '/services',
+  portfolio: '/portfolio',
+  games: '/games',
+  contact: '/contact',
+  admin: '/admin',
+  gwalior: '/gwalior-electronics',
+  'gwalior-android': '/gwalior-electronics-android',
+  'gwalior-pc': '/gwalior-electronics-pc',
+};
+
+const getTabFromPath = (pathname) => {
+  const clean = (pathname || '/').replace(/\/+$/, '').toLowerCase() || '/';
+  if (clean === '/gwalior-electronics-android') return 'gwalior-android';
+  if (clean === '/gwalior-electronics-pc') return 'gwalior-pc';
+  if (clean === '/gwalior-electronics') return 'gwalior';
+  if (clean === '/games') return 'games';
+  if (clean === '/services') return 'services';
+  if (clean === '/portfolio') return 'portfolio';
+  if (clean === '/contact') return 'contact';
+  if (clean === '/admin') return 'admin';
+  return 'home';
+};
+
+const GWALIOR_DOWNLOADS = {
+  version: '1.0.0',
+  androidUrl: 'https://github.com/shuklatanu1245-art/killer-game-by-g-and-d/releases/download/gwalior-electronics-v1.0.0/GwaliorElectronics-v1.0.0.apk',
+  androidFile: 'GwaliorElectronics-v1.0.0.apk',
+  androidSize: '61.1 MB',
+  windowsUrl: 'https://github.com/shuklatanu1245-art/killer-game-by-g-and-d/releases/download/gwalior-electronics-v1.0.0/GwaliorElectronics-PC.exe',
+  windowsFile: 'GwaliorElectronics-PC.exe',
+  windowsSize: '114.3 MB',
+};
 
 const parseMediaMetadata = (public_id) => {
   const titleMatch = public_id.match(/__TITLE__([a-zA-Z0-9_]+)/);
@@ -18,8 +52,13 @@ const parseMediaMetadata = (public_id) => {
 import { PORTFOLIO_CATEGORIES } from '../portfolioConfig';
 
 export default function WebLanding({ onPlayWeb }) {
-  const [activeTab, setActiveTab] = useState('home');
-    const [dynamicServices, setDynamicServices] = useState([]);
+  const [activeTab, setActiveTab] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return getTabFromPath(window.location.pathname);
+    }
+    return 'home';
+  });
+  const [dynamicServices, setDynamicServices] = useState([]);
   const [dynamicContacts, setDynamicContacts] = useState([]);
   const [loadingData, setLoadingData] = useState(true);
 
@@ -39,11 +78,22 @@ export default function WebLanding({ onPlayWeb }) {
 
   useEffect(() => {
     fetchDynamicData();
+    const handlePopState = () => {
+      setActiveTab(getTabFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   const handleTabChange = (tab) => {
     setActiveTab(tab);
-
+    if (typeof window !== 'undefined') {
+      const targetPath = TAB_PATHS[tab] || '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({}, '', targetPath);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const renderTab = () => {
@@ -55,7 +105,13 @@ export default function WebLanding({ onPlayWeb }) {
       case 'portfolio':
         return <PortfolioTab />;
       case 'games':
-        return <GamesTab onPlayWeb={onPlayWeb} />;
+        return <GamesTab onPlayWeb={onPlayWeb} onNavigate={handleTabChange} />;
+      case 'gwalior':
+        return <GwaliorElectronicsPage mode="both" onNavigate={handleTabChange} />;
+      case 'gwalior-android':
+        return <GwaliorElectronicsPage mode="android" onNavigate={handleTabChange} />;
+      case 'gwalior-pc':
+        return <GwaliorElectronicsPage mode="pc" onNavigate={handleTabChange} />;
       case 'admin':
         return <AdminTab onDataChange={fetchDynamicData} services={dynamicServices} contacts={dynamicContacts} />;
       case 'contact':
@@ -70,10 +126,10 @@ export default function WebLanding({ onPlayWeb }) {
       
       {/* Top Announcement Ribbon */}
       <div className="bg-gradient-to-r from-[#172554] via-[#1E3A8A] to-[#172554] px-4 py-2 text-center text-xs font-mono font-bold border-b border-[#1E293B] flex items-center justify-center gap-3 text-gray-200">
-        <span class="w-2 h-2 rounded-full bg-[#60A5FA] animate-ping"></span>
-        <span>NOW ACCEPTING NEW CLIENT PROJECTS FOR 2026 . 24H EXPRESS DELIVERY AVAILABLE</span>
+        <span className="w-2 h-2 rounded-full bg-[#60A5FA] animate-ping"></span>
+        <span>NEW RELEASE: GWALIOR ELECTRONICS v1.0.0 OUT NOW ON ANDROID &amp; PC</span>
         <span className="hidden sm:inline text-white/50">|</span>
-        <a href="https://instagram.com/creov.atestudio" target="_blank" rel="noreferrer" className="hidden sm:inline text-[#93C5FD] hover:underline">INSTAGRAM: @creov.atestudio</a>
+        <button onClick={() => handleTabChange('gwalior')} className="hidden sm:inline text-[#93C5FD] hover:underline">DOWNLOAD NOW ?</button>
       </div>
 
       {/* Subtle Dark Cobalt Ambient Glows */}
@@ -94,15 +150,18 @@ export default function WebLanding({ onPlayWeb }) {
           </div>
           
           <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 text-xs md:text-sm font-bold tracking-widest uppercase">
-            {['home', 'services', 'portfolio', 'games', 'contact'].map((tab) => (
-              <button 
-                key={tab}
-                onClick={() => handleTabChange(tab)}
-                className={`transition-all py-2 px-3.5 rounded-lg font-mono text-xs ${activeTab === tab ? 'text-white bg-[#1A2233] border border-[#1D4ED8]/60 shadow-sm' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
-              >
-                {tab === 'games' ? 'our games' : tab}
-              </button>
-            ))}
+            {['home', 'services', 'portfolio', 'games', 'contact'].map((tab) => {
+              const isActive = activeTab === tab || (tab === 'games' && activeTab.startsWith('gwalior'));
+              return (
+                <button 
+                  key={tab}
+                  onClick={() => handleTabChange(tab)}
+                  className={`transition-all py-2 px-3.5 rounded-lg font-mono text-xs ${isActive ? 'text-white bg-[#1A2233] border border-[#1D4ED8]/60 shadow-sm' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
+                >
+                  {tab === 'games' ? 'our games' : tab}
+                </button>
+              );
+            })}
           </div>
 
           <button 
@@ -285,8 +344,8 @@ function HomeTab({ onNavigate }) {
             </div>
 
             <div className="mt-3 p-2.5 rounded-xl bg-[#111624] border border-[#1E2536] flex items-center justify-between text-xs font-mono">
-              <span className="text-gray-400">?? In-House Games:</span>
-              <button onClick={() => onNavigate('games')} className="text-[#60A5FA] font-bold hover:underline">RedRole & Mini Mall ?</button>
+              <span className="text-gray-400">?? Latest Game:</span>
+              <button onClick={() => onNavigate('gwalior')} className="text-[#60A5FA] font-bold hover:underline">Gwalior Electronics v1.0.0 ?</button>
             </div>
           </div>
         </motion.div>
@@ -545,15 +604,23 @@ function HomeTab({ onNavigate }) {
           <div>
             <div className="text-[10px] font-mono uppercase font-bold text-[#60A5FA]">In-House Game Development</div>
             <h3 className="font-display text-2xl font-black uppercase text-white">We Also Build & Publish Games</h3>
-            <p className="text-xs text-gray-400 mt-1 max-w-md">Experience our original creations: <strong>RedRole Offline</strong> & <strong>Mini Mall Tycoon</strong>.</p>
+            <p className="text-xs text-gray-400 mt-1 max-w-md">Experience our original creations: <strong>Gwalior Electronics</strong>, <strong>RedRole Offline</strong> & <strong>Mini Mall Tycoon</strong>.</p>
           </div>
         </div>
-        <button 
-          onClick={() => onNavigate('games')} 
-          className="px-6 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#1D4ED8] hover:bg-[#2563EB] text-white border border-[#3B82F6]/50 shadow-md transition-all whitespace-nowrap"
-        >
-          Play Creovate Games ?
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button 
+            onClick={() => onNavigate('gwalior')} 
+            className="px-5 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#1D4ED8] hover:bg-[#2563EB] text-white border border-[#3B82F6]/50 shadow-md transition-all whitespace-nowrap"
+          >
+            Download Gwalior Electronics ?
+          </button>
+          <button 
+            onClick={() => onNavigate('games')} 
+            className="px-5 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#111624] hover:bg-[#181E2E] text-white border border-[#1E2536] transition-all whitespace-nowrap"
+          >
+            All Games
+          </button>
+        </div>
       </div>
 
 
@@ -888,7 +955,7 @@ function PortfolioTab() {
   );
 }
 
-function GamesTab({ onPlayWeb }) {
+function GamesTab({ onPlayWeb, onNavigate }) {
   return (
     <div className="flex flex-col items-center justify-center flex-1 w-full max-w-5xl mx-auto px-4 py-6">
       <div className="text-center max-w-xl mx-auto mb-12">
@@ -897,9 +964,69 @@ function GamesTab({ onPlayWeb }) {
           Our In-House <span className="text-[#3B82F6]">Games</span>
         </h2>
         <p className="text-gray-400 font-mono text-xs uppercase mt-2">
-          Download the Android APK or play in browser. (Strictly 2 Official Titles)
+          Official PC &amp; Android builds created and published by Creovate Studio.
         </p>
       </div>
+
+      {/* FEATURED NEW RELEASE: GWALIOR ELECTRONICS */}
+      <motion.div
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="w-full max-w-4xl mb-8 rounded-2xl border-2 border-[#1D4ED8] bg-[#0E121D] p-7 sm:p-8 shadow-2xl relative overflow-hidden"
+      >
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex items-start gap-5">
+            <div className="w-20 h-20 rounded-2xl bg-[#111624] border-2 border-[#1D4ED8]/60 flex items-center justify-center shrink-0 shadow-lg">
+              <Gamepad2 size={36} className="text-[#60A5FA]" />
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="px-2.5 py-0.5 rounded bg-[#1D4ED8] text-white font-mono text-[10px] font-bold uppercase">New Release . v{GWALIOR_DOWNLOADS.version}</span>
+                <span className="px-2.5 py-0.5 rounded bg-[#111624] text-[#60A5FA] border border-[#1E2536] font-mono text-[10px] font-bold uppercase">Windows PC &amp; Android</span>
+              </div>
+              <h3 className="font-display text-2xl sm:text-3xl font-black uppercase text-white tracking-wide">Gwalior Electronics</h3>
+              <p className="text-gray-300 text-xs sm:text-sm mt-1 max-w-xl">
+                By Creovate Studio - Experience Gwalior City traffic, real sounds, and authentic electronics shop gameplay on PC and Android.
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={() => onNavigate('gwalior')}
+            className="px-5 py-3 rounded-xl bg-[#111624] hover:bg-[#181E2E] border border-[#1E2536] text-[#60A5FA] font-mono font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-all"
+          >
+            Download Page ?
+          </button>
+        </div>
+
+        {/* Direct PC & Android Download Buttons */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+          <a
+            href={GWALIOR_DOWNLOADS.androidUrl}
+            download={GWALIOR_DOWNLOADS.androidFile}
+            className="w-full bg-[#1D4ED8] hover:bg-[#2563EB] border border-[#3B82F6]/50 text-white py-3.5 px-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-md group"
+          >
+            <Smartphone size={18} className="group-hover:animate-bounce" />
+            <span>Android APK ({GWALIOR_DOWNLOADS.androidSize})</span>
+          </a>
+          <a
+            href={GWALIOR_DOWNLOADS.windowsUrl}
+            download={GWALIOR_DOWNLOADS.windowsFile}
+            className="w-full bg-[#111624] hover:bg-[#181E2E] border border-[#1D4ED8]/60 text-white py-3.5 px-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all group"
+          >
+            <Monitor size={18} className="text-[#60A5FA] group-hover:animate-bounce" />
+            <span>Windows PC .EXE ({GWALIOR_DOWNLOADS.windowsSize})</span>
+          </a>
+        </div>
+
+        {/* Android Save Data Note */}
+        <div className="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 flex items-start gap-3 text-left">
+          <AlertTriangle size={18} className="text-amber-400 shrink-0 mt-0.5" />
+          <p className="text-xs text-amber-200 leading-relaxed">
+            <strong className="text-amber-300 uppercase font-mono">Android Update Note:</strong> Update karne par purana app <strong>uninstall na karein</strong> - seedha naya APK install (update) karein taaki aapka save data safe rahe.
+          </p>
+        </div>
+      </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
         {/* REDROLE GAME CARD */}
@@ -944,7 +1071,7 @@ function GamesTab({ onPlayWeb }) {
             <span className="px-2.5 py-0.5 rounded bg-[#111624] text-gray-300 border border-[#1E2536] font-mono text-[10px]">277 MB APK</span>
           </div>
           <h3 className="font-display text-2xl font-black uppercase text-white tracking-wide">Mini Mall Tycoon</h3>
-          <p className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-8">Build & Manage Your Empire</p>
+          <p className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-8">Build &amp; Manage Your Empire</p>
           
           <div className="w-full flex flex-col gap-3 mt-auto">
             <a href="https://www.mediafire.com/file/nt7icoxcejutlkv/MiniMallTycoon_v1.1.apk/file" target="_blank" rel="noreferrer" className="w-full bg-[#1D4ED8] hover:bg-[#2563EB] border border-[#3B82F6]/50 text-white py-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-md group">
@@ -952,6 +1079,157 @@ function GamesTab({ onPlayWeb }) {
             </a>
           </div>
         </motion.div>
+      </div>
+    </div>
+  );
+}
+
+function GwaliorElectronicsPage({ mode = 'both', onNavigate }) {
+  const showPc = mode === 'pc' || mode === 'both';
+  const showAndroid = mode === 'android' || mode === 'both';
+
+  return (
+    <div className="flex flex-col items-center flex-1 w-full max-w-4xl mx-auto px-4 py-6">
+      <div className="w-full flex items-center justify-between mb-8">
+        <button
+          onClick={() => onNavigate('games')}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111624] hover:bg-[#181E2E] border border-[#1E2536] text-gray-300 text-xs font-mono uppercase tracking-wider transition-all"
+        >
+          <ArrowLeft size={16} />
+          <span>Back to Games</span>
+        </button>
+
+        <div className="flex items-center gap-1.5 bg-[#0C0F17] p-1 rounded-xl border border-[#1A2233] font-mono text-[11px]">
+          <button
+            onClick={() => onNavigate('gwalior')}
+            className={`px-3 py-1.5 rounded-lg font-bold transition-all ${mode === 'both' ? 'bg-[#1D4ED8] text-white' : 'text-gray-400 hover:text-white'}`}
+          >
+            All Builds
+          </button>
+          <button
+            onClick={() => onNavigate('gwalior-android')}
+            className={`px-3 py-1.5 rounded-lg font-bold transition-all ${mode === 'android' ? 'bg-[#1D4ED8] text-white' : 'text-gray-400 hover:text-white'}`}
+          >
+            Android
+          </button>
+          <button
+            onClick={() => onNavigate('gwalior-pc')}
+            className={`px-3 py-1.5 rounded-lg font-bold transition-all ${mode === 'pc' ? 'bg-[#1D4ED8] text-white' : 'text-gray-400 hover:text-white'}`}
+          >
+            Windows PC
+          </button>
+        </div>
+      </div>
+
+      {/* Header */}
+      <div className="w-full rounded-3xl border border-[#1E2536] bg-[#0E121D] p-8 sm:p-10 text-center mb-8 shadow-2xl">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#172554] text-[#93C5FD] text-[10px] font-mono font-bold uppercase mb-4">
+          <span>Creovate Studio . Official Release v{GWALIOR_DOWNLOADS.version}</span>
+        </div>
+        <h2 className="font-display text-4xl sm:text-5xl font-black uppercase tracking-tight text-white mb-3">
+          Gwalior <span className="text-[#3B82F6]">Electronics</span>
+        </h2>
+        <p className="text-gray-300 text-sm max-w-xl mx-auto leading-relaxed">
+          Naye features, Gwalior City traffic, aur real sounds ke saath official build download karein. Direct official installer by Creovate Studio.
+        </p>
+      </div>
+
+      {/* Important Android Save Data Note (shown prominently on Android & All view) */}
+      {showAndroid && (
+        <div className="w-full rounded-2xl border-2 border-amber-500/50 bg-amber-500/10 p-5 mb-8 flex items-start gap-4 text-left shadow-lg">
+          <AlertTriangle size={24} className="text-amber-400 shrink-0 mt-0.5" />
+          <div>
+            <h4 className="font-display text-sm font-black uppercase text-amber-300 tracking-wider mb-1">
+              Important Note for Android Users (Save Data Safe Rakhein)
+            </h4>
+            <p className="text-xs sm:text-sm text-amber-100 leading-relaxed">
+              Game ko update karne par <strong>purana app uninstall na karein</strong>! Seedha naya APK file install (Update) karein taaki aapka purana save data aur progress bilkul safe rahe.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Download Cards */}
+      <div className={`grid grid-cols-1 ${mode === 'both' ? 'md:grid-cols-2' : 'max-w-xl mx-auto'} gap-6 w-full`}>
+        {showAndroid && (
+          <div className={`solid-card rounded-2xl border ${mode === 'android' ? 'border-2 border-[#1D4ED8]' : 'border-[#1A2233]'} bg-[#0E121D] p-7 flex flex-col justify-between shadow-xl`}>
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <div className="w-12 h-12 rounded-xl bg-[#1D4ED8]/20 border border-[#3B82F6]/40 flex items-center justify-center">
+                  <Smartphone size={24} className="text-[#60A5FA]" />
+                </div>
+                <span className="px-2.5 py-1 rounded bg-[#111624] border border-[#1E2536] font-mono text-[10px] font-bold text-[#60A5FA]">
+                  ANDROID APK . v{GWALIOR_DOWNLOADS.version}
+                </span>
+              </div>
+              <h3 className="font-display text-2xl font-black uppercase text-white mb-2">Android Mobile</h3>
+              <p className="text-xs text-gray-400 leading-relaxed mb-5">
+                Official signed APK build for Android smartphones &amp; tablets. Install directly over existing app to keep save data.
+              </p>
+              <div className="space-y-2 mb-6 text-xs font-mono text-gray-300 bg-[#090C12] p-4 rounded-xl border border-[#1A2233]">
+                <div className="flex justify-between"><span className="text-gray-500">File Name:</span><span className="text-white">{GWALIOR_DOWNLOADS.androidFile}</span></div>
+                <div className="flex justify-between"><span className="text-gray-500">File Size:</span><span className="text-[#60A5FA]">{GWALIOR_DOWNLOADS.androidSize}</span></div>
+                <div className="flex justify-between"><span className="text-gray-500">Version:</span><span className="text-white">v{GWALIOR_DOWNLOADS.version}</span></div>
+              </div>
+            </div>
+            <a
+              href={GWALIOR_DOWNLOADS.androidUrl}
+              download={GWALIOR_DOWNLOADS.androidFile}
+              className="w-full bg-[#1D4ED8] hover:bg-[#2563EB] border border-[#3B82F6]/50 text-white py-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-lg group"
+            >
+              <Download size={18} className="group-hover:animate-bounce" />
+              <span>Download Android APK ({GWALIOR_DOWNLOADS.androidSize})</span>
+            </a>
+          </div>
+        )}
+
+        {showPc && (
+          <div className={`solid-card rounded-2xl border ${mode === 'pc' ? 'border-2 border-[#1D4ED8]' : 'border-[#1A2233]'} bg-[#0E121D] p-7 flex flex-col justify-between shadow-xl`}>
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <div className="w-12 h-12 rounded-xl bg-[#1D4ED8]/20 border border-[#3B82F6]/40 flex items-center justify-center">
+                  <Monitor size={24} className="text-[#60A5FA]" />
+                </div>
+                <span className="px-2.5 py-1 rounded bg-[#111624] border border-[#1E2536] font-mono text-[10px] font-bold text-[#60A5FA]">
+                  WINDOWS PC .EXE . v{GWALIOR_DOWNLOADS.version}
+                </span>
+              </div>
+              <h3 className="font-display text-2xl font-black uppercase text-white mb-2">Windows PC Edition</h3>
+              <p className="text-xs text-gray-400 leading-relaxed mb-5">
+                Standalone Windows 64-bit executable. Download and double-click to launch Gwalior Electronics directly on PC.
+              </p>
+              <div className="space-y-2 mb-6 text-xs font-mono text-gray-300 bg-[#090C12] p-4 rounded-xl border border-[#1A2233]">
+                <div className="flex justify-between"><span className="text-gray-500">File Name:</span><span className="text-white">{GWALIOR_DOWNLOADS.windowsFile}</span></div>
+                <div className="flex justify-between"><span className="text-gray-500">File Size:</span><span className="text-[#60A5FA]">{GWALIOR_DOWNLOADS.windowsSize}</span></div>
+                <div className="flex justify-between"><span className="text-gray-500">Platform:</span><span className="text-white">Windows 10 / 11</span></div>
+              </div>
+            </div>
+            <a
+              href={GWALIOR_DOWNLOADS.windowsUrl}
+              download={GWALIOR_DOWNLOADS.windowsFile}
+              className="w-full bg-[#1D4ED8] hover:bg-[#2563EB] border border-[#3B82F6]/50 text-white py-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-lg group"
+            >
+              <Download size={18} className="group-hover:animate-bounce" />
+              <span>Download Windows .EXE ({GWALIOR_DOWNLOADS.windowsSize})</span>
+            </a>
+          </div>
+        )}
+      </div>
+
+      {/* Auto-update JSON endpoint badge for transparency/debug */}
+      <div className="w-full mt-8 p-4 rounded-xl border border-[#1A2233] bg-[#090C12] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-gray-400">
+        <div className="flex items-center gap-2">
+          <ShieldCheck size={16} className="text-[#60A5FA]" />
+          <span>Auto-Update Feed Active: <strong className="text-white">v{GWALIOR_DOWNLOADS.version}</strong></span>
+        </div>
+        <a
+          href="/gwalior-electronics-version.json"
+          target="_blank"
+          rel="noreferrer"
+          className="text-[#60A5FA] hover:underline"
+        >
+          /gwalior-electronics-version.json ?
+        </a>
       </div>
     </div>
   );
