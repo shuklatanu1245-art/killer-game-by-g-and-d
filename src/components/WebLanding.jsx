@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Download, Gamepad2, Users, Star, Smartphone, Monitor, AlertTriangle, ArrowLeft, Image as ImageIcon, Layout, Code, Video, MessageCircle, Send, ShieldCheck, Mail, Lock, ChevronRight, CheckCircle2, Upload, Loader2, Target, Zap, Award, Trash2, Plus, X, Globe } from 'lucide-react';
+import { Download, Gamepad2, Users, Star, Smartphone, Monitor, ArrowLeft, Image as ImageIcon, Layout, Code, Video, MessageCircle, Send, ShieldCheck, Mail, Lock, ChevronRight, CheckCircle2, Upload, Loader2, Target, Zap, Award, Trash2, Plus, X, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const TAB_PATHS = {
@@ -9,16 +9,12 @@ const TAB_PATHS = {
   games: '/games',
   contact: '/contact',
   admin: '/admin',
-  gwalior: '/gwalior-electronics',
-  'gwalior-android': '/gwalior-electronics-android',
-  'gwalior-pc': '/gwalior-electronics-pc',
+  hospital: '/the-abandoned-hospital',
 };
 
 const getTabFromPath = (pathname) => {
   const clean = (pathname || '/').replace(/\/+$/, '').toLowerCase() || '/';
-  if (clean === '/gwalior-electronics-android') return 'gwalior-android';
-  if (clean === '/gwalior-electronics-pc') return 'gwalior-pc';
-  if (clean === '/gwalior-electronics') return 'gwalior';
+  if (clean === '/the-abandoned-hospital') return 'hospital';
   if (clean === '/games') return 'games';
   if (clean === '/services') return 'services';
   if (clean === '/portfolio') return 'portfolio';
@@ -27,14 +23,14 @@ const getTabFromPath = (pathname) => {
   return 'home';
 };
 
-const GWALIOR_DOWNLOADS = {
-  version: '1.0.0',
-  androidUrl: 'https://github.com/shuklatanu1245-art/killer-game-by-g-and-d/releases/download/gwalior-electronics-v1.0.0/GwaliorElectronics-v1.0.0.apk',
-  androidFile: 'GwaliorElectronics-v1.0.0.apk',
-  androidSize: '61.1 MB',
-  windowsUrl: 'https://github.com/shuklatanu1245-art/killer-game-by-g-and-d/releases/download/gwalior-electronics-v1.0.0/GwaliorElectronics-PC.exe',
-  windowsFile: 'GwaliorElectronics-PC.exe',
-  windowsSize: '114.3 MB',
+const ABANDONED_HOSPITAL_DOWNLOADS = {
+  logo: '/abandoned-hospital-logo.png',
+  androidUrl: 'https://github.com/shuklatanu1245-art/killer-game-by-g-and-d/releases/download/the-abandoned-hospital-v1.0.0/The-Abandoned-Hospital.apk',
+  androidFile: 'The-Abandoned-Hospital.apk',
+  androidSize: '3.9 MB',
+  pcUrl: 'https://github.com/shuklatanu1245-art/killer-game-by-g-and-d/releases/download/the-abandoned-hospital-v1.0.0/The-Abandoned-Hospital-Setup.exe',
+  pcFile: 'The-Abandoned-Hospital-Setup.exe',
+  pcSize: '8.0 MB',
 };
 
 const parseMediaMetadata = (public_id) => {
@@ -106,12 +102,8 @@ export default function WebLanding({ onPlayWeb }) {
         return <PortfolioTab />;
       case 'games':
         return <GamesTab onPlayWeb={onPlayWeb} onNavigate={handleTabChange} />;
-      case 'gwalior':
-        return <GwaliorElectronicsPage mode="both" onNavigate={handleTabChange} />;
-      case 'gwalior-android':
-        return <GwaliorElectronicsPage mode="android" onNavigate={handleTabChange} />;
-      case 'gwalior-pc':
-        return <GwaliorElectronicsPage mode="pc" onNavigate={handleTabChange} />;
+      case 'hospital':
+        return <AbandonedHospitalPage onNavigate={handleTabChange} />;
       case 'admin':
         return <AdminTab onDataChange={fetchDynamicData} services={dynamicServices} contacts={dynamicContacts} />;
       case 'contact':
@@ -127,9 +119,9 @@ export default function WebLanding({ onPlayWeb }) {
       {/* Top Announcement Ribbon */}
       <div className="bg-gradient-to-r from-[#172554] via-[#1E3A8A] to-[#172554] px-4 py-2 text-center text-xs font-mono font-bold border-b border-[#1E293B] flex items-center justify-center gap-3 text-gray-200">
         <span className="w-2 h-2 rounded-full bg-[#60A5FA] animate-ping"></span>
-        <span>NEW RELEASE: GWALIOR ELECTRONICS v1.0.0 OUT NOW ON ANDROID &amp; PC</span>
+        <span>NEW GAME RELEASE: THE ABANDONED HOSPITAL OUT NOW FOR COMPUTER/PC &amp; MOBILE/ANDROID</span>
         <span className="hidden sm:inline text-white/50">|</span>
-        <button onClick={() => handleTabChange('gwalior')} className="hidden sm:inline text-[#93C5FD] hover:underline">DOWNLOAD NOW ?</button>
+        <button onClick={() => handleTabChange('hospital')} className="hidden sm:inline text-[#93C5FD] hover:underline">DOWNLOAD NOW ?</button>
       </div>
 
       {/* Subtle Dark Cobalt Ambient Glows */}
@@ -151,7 +143,7 @@ export default function WebLanding({ onPlayWeb }) {
           
           <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 text-xs md:text-sm font-bold tracking-widest uppercase">
             {['home', 'services', 'portfolio', 'games', 'contact'].map((tab) => {
-              const isActive = activeTab === tab || (tab === 'games' && activeTab.startsWith('gwalior'));
+              const isActive = activeTab === tab || (tab === 'games' && activeTab === 'hospital');
               return (
                 <button 
                   key={tab}
@@ -345,7 +337,7 @@ function HomeTab({ onNavigate }) {
 
             <div className="mt-3 p-2.5 rounded-xl bg-[#111624] border border-[#1E2536] flex items-center justify-between text-xs font-mono">
               <span className="text-gray-400">?? Latest Game:</span>
-              <button onClick={() => onNavigate('gwalior')} className="text-[#60A5FA] font-bold hover:underline">Gwalior Electronics v1.0.0 ?</button>
+              <button onClick={() => onNavigate('hospital')} className="text-[#60A5FA] font-bold hover:underline">The Abandoned Hospital ?</button>
             </div>
           </div>
         </motion.div>
@@ -598,21 +590,21 @@ function HomeTab({ onNavigate }) {
       {/* 7. IN-HOUSE GAMES SPOTLIGHT BANNER */}
       <div className="rounded-2xl border border-[#1E2536] bg-[#0E121D] p-8 flex flex-col md:flex-row items-center justify-between gap-8">
         <div className="flex items-center gap-5">
-          <div className="w-16 h-16 rounded-2xl bg-[#111624] border border-[#1E2536] flex items-center justify-center text-3xl shadow-inner">
-            ??
+          <div className="w-16 h-16 rounded-2xl bg-[#111624] border border-[#1E2536] p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
+            <img src="/abandoned-hospital-logo.png" alt="The Abandoned Hospital" className="w-full h-full object-cover rounded-xl" />
           </div>
           <div>
             <div className="text-[10px] font-mono uppercase font-bold text-[#60A5FA]">In-House Game Development</div>
-            <h3 className="font-display text-2xl font-black uppercase text-white">We Also Build & Publish Games</h3>
-            <p className="text-xs text-gray-400 mt-1 max-w-md">Experience our original creations: <strong>Gwalior Electronics</strong>, <strong>RedRole Offline</strong> & <strong>Mini Mall Tycoon</strong>.</p>
+            <h3 className="font-display text-2xl font-black uppercase text-white">We Also Build &amp; Publish Games</h3>
+            <p className="text-xs text-gray-400 mt-1 max-w-md">Experience our original creations: <strong>The Abandoned Hospital</strong>, <strong>RedRole Offline</strong> &amp; <strong>Mini Mall Tycoon</strong>.</p>
           </div>
         </div>
         <div className="flex flex-wrap gap-3">
           <button 
-            onClick={() => onNavigate('gwalior')} 
+            onClick={() => onNavigate('hospital')} 
             className="px-5 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#1D4ED8] hover:bg-[#2563EB] text-white border border-[#3B82F6]/50 shadow-md transition-all whitespace-nowrap"
           >
-            Download Gwalior Electronics ?
+            Download The Abandoned Hospital ?
           </button>
           <button 
             onClick={() => onNavigate('games')} 
@@ -964,11 +956,11 @@ function GamesTab({ onPlayWeb, onNavigate }) {
           Our In-House <span className="text-[#3B82F6]">Games</span>
         </h2>
         <p className="text-gray-400 font-mono text-xs uppercase mt-2">
-          Official PC &amp; Android builds created and published by Creovate Studio.
+          Official Computer/PC &amp; Mobile/Android builds created and published by Creovate Studio.
         </p>
       </div>
 
-      {/* FEATURED NEW RELEASE: GWALIOR ELECTRONICS */}
+      {/* FEATURED NEW RELEASE: THE ABANDONED HOSPITAL */}
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
@@ -977,54 +969,46 @@ function GamesTab({ onPlayWeb, onNavigate }) {
       >
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-start gap-5">
-            <div className="w-20 h-20 rounded-2xl bg-[#111624] border-2 border-[#1D4ED8]/60 flex items-center justify-center shrink-0 shadow-lg">
-              <Gamepad2 size={36} className="text-[#60A5FA]" />
+            <div className="w-20 h-20 rounded-2xl bg-[#090C12] border-2 border-[#1D4ED8]/60 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-lg">
+              <img src={ABANDONED_HOSPITAL_DOWNLOADS.logo} alt="The Abandoned Hospital Logo" className="w-full h-full object-cover rounded-xl" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="px-2.5 py-0.5 rounded bg-[#1D4ED8] text-white font-mono text-[10px] font-bold uppercase">New Release . v{GWALIOR_DOWNLOADS.version}</span>
-                <span className="px-2.5 py-0.5 rounded bg-[#111624] text-[#60A5FA] border border-[#1E2536] font-mono text-[10px] font-bold uppercase">Windows PC &amp; Android</span>
+                <span className="px-2.5 py-0.5 rounded bg-[#1D4ED8] text-white font-mono text-[10px] font-bold uppercase">New Release . 3D Horror</span>
+                <span className="px-2.5 py-0.5 rounded bg-[#111624] text-[#60A5FA] border border-[#1E2536] font-mono text-[10px] font-bold uppercase">Computer/PC &amp; Mobile/Android</span>
               </div>
-              <h3 className="font-display text-2xl sm:text-3xl font-black uppercase text-white tracking-wide">Gwalior Electronics</h3>
+              <h3 className="font-display text-2xl sm:text-3xl font-black uppercase text-white tracking-wide">The Abandoned Hospital</h3>
               <p className="text-gray-300 text-xs sm:text-sm mt-1 max-w-xl">
-                By Creovate Studio - Experience Gwalior City traffic, real sounds, and authentic electronics shop gameplay on PC and Android.
+                By Creovate Studio - Step inside the dark corridors of an abandoned hospital. Available now for Computer/PC and Mobile/Android.
               </p>
             </div>
           </div>
           <button
-            onClick={() => onNavigate('gwalior')}
+            onClick={() => onNavigate('hospital')}
             className="px-5 py-3 rounded-xl bg-[#111624] hover:bg-[#181E2E] border border-[#1E2536] text-[#60A5FA] font-mono font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-all"
           >
             Download Page ?
           </button>
         </div>
 
-        {/* Direct PC & Android Download Buttons */}
+        {/* Direct Computer/PC & Mobile/Android Download Buttons */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
           <a
-            href={GWALIOR_DOWNLOADS.androidUrl}
-            download={GWALIOR_DOWNLOADS.androidFile}
+            href={ABANDONED_HOSPITAL_DOWNLOADS.pcUrl}
+            download={ABANDONED_HOSPITAL_DOWNLOADS.pcFile}
             className="w-full bg-[#1D4ED8] hover:bg-[#2563EB] border border-[#3B82F6]/50 text-white py-3.5 px-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-md group"
           >
-            <Smartphone size={18} className="group-hover:animate-bounce" />
-            <span>Android APK ({GWALIOR_DOWNLOADS.androidSize})</span>
+            <Monitor size={18} className="group-hover:animate-bounce" />
+            <span>Computer/PC ({ABANDONED_HOSPITAL_DOWNLOADS.pcSize})</span>
           </a>
           <a
-            href={GWALIOR_DOWNLOADS.windowsUrl}
-            download={GWALIOR_DOWNLOADS.windowsFile}
+            href={ABANDONED_HOSPITAL_DOWNLOADS.androidUrl}
+            download={ABANDONED_HOSPITAL_DOWNLOADS.androidFile}
             className="w-full bg-[#111624] hover:bg-[#181E2E] border border-[#1D4ED8]/60 text-white py-3.5 px-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all group"
           >
-            <Monitor size={18} className="text-[#60A5FA] group-hover:animate-bounce" />
-            <span>Windows PC .EXE ({GWALIOR_DOWNLOADS.windowsSize})</span>
+            <Smartphone size={18} className="text-[#60A5FA] group-hover:animate-bounce" />
+            <span>Mobile/Android ({ABANDONED_HOSPITAL_DOWNLOADS.androidSize})</span>
           </a>
-        </div>
-
-        {/* Android Save Data Note */}
-        <div className="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 flex items-start gap-3 text-left">
-          <AlertTriangle size={18} className="text-amber-400 shrink-0 mt-0.5" />
-          <p className="text-xs text-amber-200 leading-relaxed">
-            <strong className="text-amber-300 uppercase font-mono">Android Update Note:</strong> Update karne par purana app <strong>uninstall na karein</strong> - seedha naya APK install (update) karein taaki aapka save data safe rahe.
-          </p>
         </div>
       </motion.div>
 
@@ -1048,7 +1032,7 @@ function GamesTab({ onPlayWeb, onNavigate }) {
           
           <div className="w-full flex flex-col gap-3 mt-auto">
             <a href="/CreovateGames.apk" download="CreovateGames.apk" className="w-full bg-[#1D4ED8] hover:bg-[#2563EB] border border-[#3B82F6]/50 text-white py-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-md group">
-              <Download size={18} className="group-hover:animate-bounce" /> Download Android APK
+              <Download size={18} className="group-hover:animate-bounce" /> Mobile/Android APK
             </a>
             <button onClick={onPlayWeb} className="w-full bg-[#111624] hover:bg-[#181E2E] border border-[#1E2536] text-gray-300 py-3.5 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all">
               <Smartphone size={18} className="text-[#60A5FA]" /> Play in Browser (iOS)
@@ -1075,7 +1059,7 @@ function GamesTab({ onPlayWeb, onNavigate }) {
           
           <div className="w-full flex flex-col gap-3 mt-auto">
             <a href="https://www.mediafire.com/file/nt7icoxcejutlkv/MiniMallTycoon_v1.1.apk/file" target="_blank" rel="noreferrer" className="w-full bg-[#1D4ED8] hover:bg-[#2563EB] border border-[#3B82F6]/50 text-white py-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-md group">
-              <Download size={18} className="group-hover:animate-bounce" /> Download APK (277 MB)
+              <Download size={18} className="group-hover:animate-bounce" /> Mobile/Android APK (277 MB)
             </a>
           </div>
         </motion.div>
@@ -1084,10 +1068,7 @@ function GamesTab({ onPlayWeb, onNavigate }) {
   );
 }
 
-function GwaliorElectronicsPage({ mode = 'both', onNavigate }) {
-  const showPc = mode === 'pc' || mode === 'both';
-  const showAndroid = mode === 'android' || mode === 'both';
-
+function AbandonedHospitalPage({ onNavigate }) {
   return (
     <div className="flex flex-col items-center flex-1 w-full max-w-4xl mx-auto px-4 py-6">
       <div className="w-full flex items-center justify-between mb-8">
@@ -1099,137 +1080,88 @@ function GwaliorElectronicsPage({ mode = 'both', onNavigate }) {
           <span>Back to Games</span>
         </button>
 
-        <div className="flex items-center gap-1.5 bg-[#0C0F17] p-1 rounded-xl border border-[#1A2233] font-mono text-[11px]">
-          <button
-            onClick={() => onNavigate('gwalior')}
-            className={`px-3 py-1.5 rounded-lg font-bold transition-all ${mode === 'both' ? 'bg-[#1D4ED8] text-white' : 'text-gray-400 hover:text-white'}`}
-          >
-            All Builds
-          </button>
-          <button
-            onClick={() => onNavigate('gwalior-android')}
-            className={`px-3 py-1.5 rounded-lg font-bold transition-all ${mode === 'android' ? 'bg-[#1D4ED8] text-white' : 'text-gray-400 hover:text-white'}`}
-          >
-            Android
-          </button>
-          <button
-            onClick={() => onNavigate('gwalior-pc')}
-            className={`px-3 py-1.5 rounded-lg font-bold transition-all ${mode === 'pc' ? 'bg-[#1D4ED8] text-white' : 'text-gray-400 hover:text-white'}`}
-          >
-            Windows PC
-          </button>
-        </div>
+        <span className="px-3 py-1.5 rounded-xl bg-[#111624] border border-[#1E2536] font-mono text-[11px] font-bold text-[#60A5FA] uppercase">
+          Official Release
+        </span>
       </div>
 
       {/* Header */}
-      <div className="w-full rounded-3xl border border-[#1E2536] bg-[#0E121D] p-8 sm:p-10 text-center mb-8 shadow-2xl">
+      <div className="w-full rounded-3xl border border-[#1E2536] bg-[#0E121D] p-8 sm:p-10 text-center mb-8 shadow-2xl flex flex-col items-center">
+        <div className="w-24 h-24 rounded-2xl bg-[#090C12] border-2 border-[#1D4ED8]/60 p-2 mb-5 overflow-hidden shadow-xl">
+          <img src={ABANDONED_HOSPITAL_DOWNLOADS.logo} alt="The Abandoned Hospital Logo" className="w-full h-full object-cover rounded-xl" />
+        </div>
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#172554] text-[#93C5FD] text-[10px] font-mono font-bold uppercase mb-4">
-          <span>Creovate Studio . Official Release v{GWALIOR_DOWNLOADS.version}</span>
+          <span>Creovate Studio . Official Game</span>
         </div>
         <h2 className="font-display text-4xl sm:text-5xl font-black uppercase tracking-tight text-white mb-3">
-          Gwalior <span className="text-[#3B82F6]">Electronics</span>
+          The Abandoned <span className="text-[#3B82F6]">Hospital</span>
         </h2>
         <p className="text-gray-300 text-sm max-w-xl mx-auto leading-relaxed">
-          Naye features, Gwalior City traffic, aur real sounds ke saath official build download karein. Direct official installer by Creovate Studio.
+          Explore the haunted corridors, solve mysteries, and survive the night. Download directly for Computer/PC or Mobile/Android.
         </p>
       </div>
 
-      {/* Important Android Save Data Note (shown prominently on Android & All view) */}
-      {showAndroid && (
-        <div className="w-full rounded-2xl border-2 border-amber-500/50 bg-amber-500/10 p-5 mb-8 flex items-start gap-4 text-left shadow-lg">
-          <AlertTriangle size={24} className="text-amber-400 shrink-0 mt-0.5" />
-          <div>
-            <h4 className="font-display text-sm font-black uppercase text-amber-300 tracking-wider mb-1">
-              Important Note for Android Users (Save Data Safe Rakhein)
-            </h4>
-            <p className="text-xs sm:text-sm text-amber-100 leading-relaxed">
-              Game ko update karne par <strong>purana app uninstall na karein</strong>! Seedha naya APK file install (Update) karein taaki aapka purana save data aur progress bilkul safe rahe.
-            </p>
-          </div>
-        </div>
-      )}
-
       {/* Download Cards */}
-      <div className={`grid grid-cols-1 ${mode === 'both' ? 'md:grid-cols-2' : 'max-w-xl mx-auto'} gap-6 w-full`}>
-        {showAndroid && (
-          <div className={`solid-card rounded-2xl border ${mode === 'android' ? 'border-2 border-[#1D4ED8]' : 'border-[#1A2233]'} bg-[#0E121D] p-7 flex flex-col justify-between shadow-xl`}>
-            <div>
-              <div className="flex items-center justify-between mb-5">
-                <div className="w-12 h-12 rounded-xl bg-[#1D4ED8]/20 border border-[#3B82F6]/40 flex items-center justify-center">
-                  <Smartphone size={24} className="text-[#60A5FA]" />
-                </div>
-                <span className="px-2.5 py-1 rounded bg-[#111624] border border-[#1E2536] font-mono text-[10px] font-bold text-[#60A5FA]">
-                  ANDROID APK . v{GWALIOR_DOWNLOADS.version}
-                </span>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+        <div className="solid-card rounded-2xl border-2 border-[#1D4ED8] bg-[#0E121D] p-7 flex flex-col justify-between shadow-xl">
+          <div>
+            <div className="flex items-center justify-between mb-5">
+              <div className="w-12 h-12 rounded-xl bg-[#1D4ED8]/20 border border-[#3B82F6]/40 flex items-center justify-center">
+                <Monitor size={24} className="text-[#60A5FA]" />
               </div>
-              <h3 className="font-display text-2xl font-black uppercase text-white mb-2">Android Mobile</h3>
-              <p className="text-xs text-gray-400 leading-relaxed mb-5">
-                Official signed APK build for Android smartphones &amp; tablets. Install directly over existing app to keep save data.
-              </p>
-              <div className="space-y-2 mb-6 text-xs font-mono text-gray-300 bg-[#090C12] p-4 rounded-xl border border-[#1A2233]">
-                <div className="flex justify-between"><span className="text-gray-500">File Name:</span><span className="text-white">{GWALIOR_DOWNLOADS.androidFile}</span></div>
-                <div className="flex justify-between"><span className="text-gray-500">File Size:</span><span className="text-[#60A5FA]">{GWALIOR_DOWNLOADS.androidSize}</span></div>
-                <div className="flex justify-between"><span className="text-gray-500">Version:</span><span className="text-white">v{GWALIOR_DOWNLOADS.version}</span></div>
-              </div>
+              <span className="px-2.5 py-1 rounded bg-[#111624] border border-[#1E2536] font-mono text-[10px] font-bold text-[#60A5FA]">
+                COMPUTER/PC . .EXE
+              </span>
             </div>
-            <a
-              href={GWALIOR_DOWNLOADS.androidUrl}
-              download={GWALIOR_DOWNLOADS.androidFile}
-              className="w-full bg-[#1D4ED8] hover:bg-[#2563EB] border border-[#3B82F6]/50 text-white py-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-lg group"
-            >
-              <Download size={18} className="group-hover:animate-bounce" />
-              <span>Download Android APK ({GWALIOR_DOWNLOADS.androidSize})</span>
-            </a>
-          </div>
-        )}
-
-        {showPc && (
-          <div className={`solid-card rounded-2xl border ${mode === 'pc' ? 'border-2 border-[#1D4ED8]' : 'border-[#1A2233]'} bg-[#0E121D] p-7 flex flex-col justify-between shadow-xl`}>
-            <div>
-              <div className="flex items-center justify-between mb-5">
-                <div className="w-12 h-12 rounded-xl bg-[#1D4ED8]/20 border border-[#3B82F6]/40 flex items-center justify-center">
-                  <Monitor size={24} className="text-[#60A5FA]" />
-                </div>
-                <span className="px-2.5 py-1 rounded bg-[#111624] border border-[#1E2536] font-mono text-[10px] font-bold text-[#60A5FA]">
-                  WINDOWS PC .EXE . v{GWALIOR_DOWNLOADS.version}
-                </span>
-              </div>
-              <h3 className="font-display text-2xl font-black uppercase text-white mb-2">Windows PC Edition</h3>
-              <p className="text-xs text-gray-400 leading-relaxed mb-5">
-                Standalone Windows 64-bit executable. Download and double-click to launch Gwalior Electronics directly on PC.
-              </p>
-              <div className="space-y-2 mb-6 text-xs font-mono text-gray-300 bg-[#090C12] p-4 rounded-xl border border-[#1A2233]">
-                <div className="flex justify-between"><span className="text-gray-500">File Name:</span><span className="text-white">{GWALIOR_DOWNLOADS.windowsFile}</span></div>
-                <div className="flex justify-between"><span className="text-gray-500">File Size:</span><span className="text-[#60A5FA]">{GWALIOR_DOWNLOADS.windowsSize}</span></div>
-                <div className="flex justify-between"><span className="text-gray-500">Platform:</span><span className="text-white">Windows 10 / 11</span></div>
-              </div>
+            <h3 className="font-display text-2xl font-black uppercase text-white mb-2">Computer/PC</h3>
+            <p className="text-xs text-gray-400 leading-relaxed mb-5">
+              Official standalone setup installer for Computer/PC. Download and run the installer to start playing right away.
+            </p>
+            <div className="space-y-2 mb-6 text-xs font-mono text-gray-300 bg-[#090C12] p-4 rounded-xl border border-[#1A2233]">
+              <div className="flex justify-between gap-2"><span className="text-gray-500">File Name:</span><span className="text-white truncate">{ABANDONED_HOSPITAL_DOWNLOADS.pcFile}</span></div>
+              <div className="flex justify-between"><span className="text-gray-500">File Size:</span><span className="text-[#60A5FA]">{ABANDONED_HOSPITAL_DOWNLOADS.pcSize}</span></div>
+              <div className="flex justify-between"><span className="text-gray-500">Platform:</span><span className="text-white">Computer/PC</span></div>
             </div>
-            <a
-              href={GWALIOR_DOWNLOADS.windowsUrl}
-              download={GWALIOR_DOWNLOADS.windowsFile}
-              className="w-full bg-[#1D4ED8] hover:bg-[#2563EB] border border-[#3B82F6]/50 text-white py-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-lg group"
-            >
-              <Download size={18} className="group-hover:animate-bounce" />
-              <span>Download Windows .EXE ({GWALIOR_DOWNLOADS.windowsSize})</span>
-            </a>
           </div>
-        )}
-      </div>
-
-      {/* Auto-update JSON endpoint badge for transparency/debug */}
-      <div className="w-full mt-8 p-4 rounded-xl border border-[#1A2233] bg-[#090C12] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-gray-400">
-        <div className="flex items-center gap-2">
-          <ShieldCheck size={16} className="text-[#60A5FA]" />
-          <span>Auto-Update Feed Active: <strong className="text-white">v{GWALIOR_DOWNLOADS.version}</strong></span>
+          <a
+            href={ABANDONED_HOSPITAL_DOWNLOADS.pcUrl}
+            download={ABANDONED_HOSPITAL_DOWNLOADS.pcFile}
+            className="w-full bg-[#1D4ED8] hover:bg-[#2563EB] border border-[#3B82F6]/50 text-white py-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-lg group"
+          >
+            <Download size={18} className="group-hover:animate-bounce" />
+            <span>Download Computer/PC ({ABANDONED_HOSPITAL_DOWNLOADS.pcSize})</span>
+          </a>
         </div>
-        <a
-          href="/gwalior-electronics-version.json"
-          target="_blank"
-          rel="noreferrer"
-          className="text-[#60A5FA] hover:underline"
-        >
-          /gwalior-electronics-version.json ?
-        </a>
+
+        <div className="solid-card rounded-2xl border border-[#1A2233] bg-[#0E121D] p-7 flex flex-col justify-between shadow-xl">
+          <div>
+            <div className="flex items-center justify-between mb-5">
+              <div className="w-12 h-12 rounded-xl bg-[#1D4ED8]/20 border border-[#3B82F6]/40 flex items-center justify-center">
+                <Smartphone size={24} className="text-[#60A5FA]" />
+              </div>
+              <span className="px-2.5 py-1 rounded bg-[#111624] border border-[#1E2536] font-mono text-[10px] font-bold text-[#60A5FA]">
+                MOBILE/ANDROID . .APK
+              </span>
+            </div>
+            <h3 className="font-display text-2xl font-black uppercase text-white mb-2">Mobile/Android</h3>
+            <p className="text-xs text-gray-400 leading-relaxed mb-5">
+              Official APK build for Mobile/Android devices. Download and install directly on your phone or tablet.
+            </p>
+            <div className="space-y-2 mb-6 text-xs font-mono text-gray-300 bg-[#090C12] p-4 rounded-xl border border-[#1A2233]">
+              <div className="flex justify-between gap-2"><span className="text-gray-500">File Name:</span><span className="text-white truncate">{ABANDONED_HOSPITAL_DOWNLOADS.androidFile}</span></div>
+              <div className="flex justify-between"><span className="text-gray-500">File Size:</span><span className="text-[#60A5FA]">{ABANDONED_HOSPITAL_DOWNLOADS.androidSize}</span></div>
+              <div className="flex justify-between"><span className="text-gray-500">Platform:</span><span className="text-white">Mobile/Android</span></div>
+            </div>
+          </div>
+          <a
+            href={ABANDONED_HOSPITAL_DOWNLOADS.androidUrl}
+            download={ABANDONED_HOSPITAL_DOWNLOADS.androidFile}
+            className="w-full bg-[#1D4ED8] hover:bg-[#2563EB] border border-[#3B82F6]/50 text-white py-4 rounded-xl font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-lg group"
+          >
+            <Download size={18} className="group-hover:animate-bounce" />
+            <span>Download Mobile/Android ({ABANDONED_HOSPITAL_DOWNLOADS.androidSize})</span>
+          </a>
+        </div>
       </div>
     </div>
   );
