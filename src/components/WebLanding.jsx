@@ -30,7 +30,7 @@ const ABANDONED_HOSPITAL_DOWNLOADS = {
   androidSize: '3.9 MB',
   pcUrl: '/downloads/The-Abandoned-Hospital-Setup.exe',
   pcFile: 'The-Abandoned-Hospital-Setup.exe',
-  pcSize: '9.7 MB',
+  pcSize: '9.6 MB',
 };
 
 const parseMediaMetadata = (public_id) => {
