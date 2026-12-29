@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "notes": "",
+  "required": false,
+  "downloads": {
+    "windows": "https://creovate.info/downloads/The-Abandoned-Hospital-Setup.exe",
+    "android": "https://creovate.info/downloads/The-Abandoned-Hospital.apk",
+    "web": "https://creovate.info/"
+  }
+}

@@ -25,12 +25,12 @@ const getTabFromPath = (pathname) => {
 
 const ABANDONED_HOSPITAL_DOWNLOADS = {
   logo: '/abandoned-hospital-logo.png',
-  androidUrl: 'https://github.com/shuklatanu1245-art/killer-game-by-g-and-d/releases/download/the-abandoned-hospital-v1.0.0/The-Abandoned-Hospital.apk',
+  androidUrl: '/downloads/The-Abandoned-Hospital.apk',
   androidFile: 'The-Abandoned-Hospital.apk',
   androidSize: '3.9 MB',
-  pcUrl: 'https://github.com/shuklatanu1245-art/killer-game-by-g-and-d/releases/download/the-abandoned-hospital-v1.0.0/The-Abandoned-Hospital-Setup.exe',
+  pcUrl: '/downloads/The-Abandoned-Hospital-Setup.exe',
   pcFile: 'The-Abandoned-Hospital-Setup.exe',
-  pcSize: '8.0 MB',
+  pcSize: '9.7 MB',
 };
 
 const parseMediaMetadata = (public_id) => {
