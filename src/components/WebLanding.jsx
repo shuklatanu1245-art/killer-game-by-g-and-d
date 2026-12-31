@@ -24,6 +24,7 @@ const getTabFromPath = (pathname) => {
 };
 
 const ABANDONED_HOSPITAL_DOWNLOADS = {
+  version: '1.0.1',
   logo: '/abandoned-hospital-logo.png',
   androidUrl: '/downloads/The-Abandoned-Hospital.apk',
   androidFile: 'The-Abandoned-Hospital.apk',
@@ -974,7 +975,7 @@ function GamesTab({ onPlayWeb, onNavigate }) {
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="px-2.5 py-0.5 rounded bg-[#1D4ED8] text-white font-mono text-[10px] font-bold uppercase">New Release . 3D Horror</span>
+                <span className="px-2.5 py-0.5 rounded bg-[#1D4ED8] text-white font-mono text-[10px] font-bold uppercase">v{ABANDONED_HOSPITAL_DOWNLOADS.version} . 3D Horror</span>
                 <span className="px-2.5 py-0.5 rounded bg-[#111624] text-[#60A5FA] border border-[#1E2536] font-mono text-[10px] font-bold uppercase">Computer/PC &amp; Mobile/Android</span>
               </div>
               <h3 className="font-display text-2xl sm:text-3xl font-black uppercase text-white tracking-wide">The Abandoned Hospital</h3>
@@ -1081,7 +1082,7 @@ function AbandonedHospitalPage({ onNavigate }) {
         </button>
 
         <span className="px-3 py-1.5 rounded-xl bg-[#111624] border border-[#1E2536] font-mono text-[11px] font-bold text-[#60A5FA] uppercase">
-          Official Release
+          Official Release v{ABANDONED_HOSPITAL_DOWNLOADS.version}
         </span>
       </div>
 
